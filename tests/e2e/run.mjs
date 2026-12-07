@@ -1,7 +1,7 @@
 /* 瀏覽器端測試（黑箱／灰箱）：煙霧、系統、響應式、易用性、效能、相容性、資安、容量與容錯。
  * 不需要安裝任何套件：以 Chrome DevTools Protocol 操作本機已安裝的 Chrome / Edge（無頭模式）。
  * 執行：npm run test:e2e        （可用環境變數 E2E_BROWSER=chrome 或 edge 只測其中一個）
- * 結果會寫到 docs/test-results.json，供測試報告（hw5.md）引用。 */
+ * 結果會寫到 docs/test-results.json，供測試報告（test.md）引用。 */
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import os from "node:os";

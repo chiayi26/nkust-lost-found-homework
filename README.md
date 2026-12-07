@@ -158,7 +158,7 @@ npm run test:e2e       # 瀏覽器端測試（需本機有 Chrome 或 Edge）：
 npm run test:all       # 以上依序執行（不含覆蓋率）
 ```
 
-- 完整的測試設計、結果與發現的問題見 [hw5.md（測試報告）](hw5.md)。
+- 完整的測試設計、結果與發現的問題見 [test.md（測試報告）](test.md)。
 - 手動測試清單見 [docs/TESTING.md](docs/TESTING.md)。
 - 瀏覽器端測試的逐項結果會寫到 [docs/test-results.json](docs/test-results.json)。
 
@@ -203,7 +203,7 @@ npm run test:all       # 以上依序執行（不含覆蓋率）
 ├─ docs/TESTING.md         手動測試清單
 ├─ docs/test-results.json  瀏覽器端測試的逐項結果
 ├─ server.js  package.json
-└─ README.md  hw3.md  hw4.md  hw5.md
+└─ README.md  hw3.md  hw4.md  test.md
 ```
 
 ### 安全與隱私規則（實作對照）

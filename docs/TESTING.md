@@ -2,7 +2,7 @@
 
 ## 一、自動化測試
 
-完整的測試設計、結果與發現的問題見 [hw5.md（測試報告）](../hw5.md)。
+完整的測試設計、結果與發現的問題見 [test.md（測試報告）](../test.md)。
 
 ```powershell
 npm test               # 單元、邊界值、整合、伺服器測試
@@ -73,8 +73,8 @@ npm run test:all       # 依序執行 test、test:scan、test:e2e
 | T34 | 認領頁不填 Email 送出；再填 `abc` 送出 | 兩次都被擋下（請填寫／格式不正確）；其他聯絡方式為選填 | FR-07 |
 | T35 | 填入真實格式 Email 後完成認領，登入 `admin` 查看該申請與「物品管理」展開驗證特徵 | 管理員看得到申請人 Email 與拾獲者 Email；學生帳號看不到 | FR-08、安全 4、5 |
 | T36 | 刊登物品後離開網站，在同一個瀏覽器重新開啟 | 物品還在；換另一個瀏覽器或無痕視窗則看不到（原型限制，見 README） | 安全 12 |
-| T37 | 在網址列輸入 `/server.js`、`/package.json`、`/tests/auth.test.js`、`/README.md` | 都顯示 404（伺服器只提供網站需要的檔案，不公開原始碼與設定檔） | 安全 13、hw5 V-01 |
-| T38 | 在開發者工具 Network 查看任一頁面的回應標頭 | 有 `X-Frame-Options: DENY`、`Referrer-Policy: no-referrer`、`X-Content-Type-Options: nosniff` | hw5 V-02 |
-| T39 | 刊登頁用鍵盤 Tab 移到「照片」欄位（可搭配螢幕閱讀器） | 欄位會唸出「選擇物品外觀照片」 | NFR-02、hw5 V-04 |
+| T37 | 在網址列輸入 `/server.js`、`/package.json`、`/tests/auth.test.js`、`/README.md` | 都顯示 404（伺服器只提供網站需要的檔案，不公開原始碼與設定檔） | 安全 13、test.md V-01 |
+| T38 | 在開發者工具 Network 查看任一頁面的回應標頭 | 有 `X-Frame-Options: DENY`、`Referrer-Policy: no-referrer`、`X-Content-Type-Options: nosniff` | test.md V-02 |
+| T39 | 刊登頁用鍵盤 Tab 移到「照片」欄位（可搭配螢幕閱讀器） | 欄位會唸出「選擇物品外觀照片」 | NFR-02、test.md V-04 |
 
 安全規則編號對應 README「安全與隱私規則」一節。
