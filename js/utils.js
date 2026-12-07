@@ -34,6 +34,14 @@ export function toHalfWidth(value) {
     .replace(/\u3000/g, " ");
 }
 
+export const EMAIL_MAX = 100;
+
+/** 簡單的 Email 格式檢查（不寄信，只確認格式） */
+export function isValidEmail(value) {
+  const s = String(value ?? "").trim();
+  return s.length <= EMAIL_MAX && /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(s);
+}
+
 /** 只允許站內相對頁面作為登入後導回網址，防止開放式重新導向 */
 export function safeReturnUrl(value) {
   if (typeof value !== "string") return null;

@@ -28,6 +28,7 @@ if (user) {
     publicDesc: form.publicDesc.value,
     photo: photoData,
     photoConfirmed: $("photoConfirmed").checked,
+    finderEmail: $("finderEmail").value,
     secret: { marks: $("s-marks").value, contents: $("s-contents").value, other: $("s-other").value }
   });
 

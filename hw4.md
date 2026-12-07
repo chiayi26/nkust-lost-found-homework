@@ -56,6 +56,7 @@ classDiagram
         +String marks
         +String contents
         +String other
+        +String finderEmail 選填，僅管理員可見
         +getItemSecret(itemId, actor) ItemSecret «items.js»
     }
 
@@ -75,7 +76,8 @@ classDiagram
         +String applicantName
         +String studentId 校外人士可為空
         +String affiliation nkust或external
-        +String contact
+        +String email 僅管理員可見
+        +String contact 選填
         +String description
         +String extraInfo
         +ClaimStatus status

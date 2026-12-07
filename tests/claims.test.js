@@ -4,7 +4,7 @@ import {
   createClaim, validateClaimForm, transition, applyTransition, supplement, listAllClaims,
   CLAIM_STATUS as S, ClaimError, allowedActions
 } from "../js/claims.js";
-import { derivePublicStatus, PUBLIC_STATUS, setItemHidden } from "../js/items.js";
+import { derivePublicStatus, PUBLIC_STATUS, setItemHidden, getPublicItem, searchPublicItems } from "../js/items.js";
 import { listForUser } from "../js/notifications.js";
 import { freshStore, studentA, studentB, admin, validClaim } from "./helpers.js";
 
@@ -18,7 +18,8 @@ function newClaim(user = studentB, itemId = "i1") {
 
 test("缺必填或描述太短、未同意現場核對時驗證失敗", () => {
   const blank = validateClaimForm({});
-  for (const f of ["applicantName", "studentId", "contact", "description", "agreeOnsite"]) assert.ok(blank.errors[f], f);
+  for (const f of ["applicantName", "studentId", "email", "description", "agreeOnsite"]) assert.ok(blank.errors[f], f);
+  assert.equal(blank.errors.contact, undefined, "其他聯絡方式是選填");
   assert.ok(validateClaimForm({ ...validClaim, description: "黑色的" }).errors.description);
   assert.ok(validateClaimForm({ ...validClaim, agreeOnsite: false }).errors.agreeOnsite);
   assert.equal(validateClaimForm(validClaim).ok, true);
@@ -166,4 +167,18 @@ test("校外人士沒有管理員權限", async () => {
   const c = newClaim();
   assert.throws(() => transition(c.id, "approve", visitor), ClaimError);
   assert.throws(() => listAllClaims(visitor), ClaimError);
+});
+
+test("認領 Email：必填、格式檢查、轉小寫存入申請，且不會出現在公開資料或通知", () => {
+  assert.ok(validateClaimForm({ ...validClaim, email: "" }).errors.email);
+  for (const bad of ["abc", "a@b", "a b@c.com", "a@@c.com", "<x>@c.com"]) {
+    assert.ok(validateClaimForm({ ...validClaim, email: bad }).errors.email, bad);
+  }
+  assert.equal(validateClaimForm({ ...validClaim, contact: "" }).ok, true);
+  const r = createClaim("i1", { ...validClaim, email: "  Real.Name@Example.COM " }, studentB);
+  assert.equal(r.ok, true, r.error);
+  assert.equal(r.claim.email, "real.name@example.com");
+  assert.equal(JSON.stringify(getPublicItem("i1")).includes("example.com"), false);
+  assert.equal(listForUser(studentB.id).some((n) => n.body.includes("example.com")), false);
+  assert.equal(searchPublicItems({ keyword: "example.com" }).length, 0);
 });

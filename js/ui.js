@@ -36,7 +36,7 @@ export function mountLayout(active = "") {
 
   const header = document.createElement("div");
   header.innerHTML = `
-    <div class="proto-banner" role="note"><strong>⚠️ 課堂展示原型</strong>資料存在瀏覽器 localStorage，登入為模擬，不具正式資料保護與權限驗證。請勿輸入真實個人資料。</div>
+    <div class="proto-banner" role="note"><strong>⚠️ 課堂展示原型</strong>資料只存在你自己這個瀏覽器的 localStorage（換瀏覽器或裝置看不到），登入為模擬，不具正式資料保護與權限驗證。Email 可填真實的，但學號、電話請用模擬資料。</div>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="index.html" aria-label="高科大智慧失物招領平台 首頁">

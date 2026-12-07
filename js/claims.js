@@ -7,7 +7,7 @@ import { CLAIM_STATUS, CLAIM_STATUS_LABEL } from "./data.js";
 import { load, save, KEYS, genId } from "./storage.js";
 import { getItemRecord, derivePublicStatus, PUBLIC_STATUS } from "./items.js";
 import { createNotification, NOTIFY_TYPE } from "./notifications.js";
-import { clean } from "./utils.js";
+import { clean, isValidEmail } from "./utils.js";
 
 export { CLAIM_STATUS, CLAIM_STATUS_LABEL };
 
@@ -102,6 +102,7 @@ export function validateClaimForm(data = {}, { requireStudentId = true } = {}) {
   const v = {
     applicantName: clean(data.applicantName),
     studentId: clean(data.studentId).toUpperCase(),
+    email: clean(data.email).toLowerCase(),
     contact: clean(data.contact),
     description: clean(data.description),
     extraInfo: clean(data.extraInfo),
@@ -115,8 +116,10 @@ export function validateClaimForm(data = {}, { requireStudentId = true } = {}) {
     if (requireStudentId) errors.studentId = "請填寫學號（課堂原型請使用模擬學號）";
   } else if (!/^[A-Z0-9]{4,12}$/.test(v.studentId)) errors.studentId = "學號格式為 4–12 個英文字母或數字";
 
-  if (!v.contact) errors.contact = "請填寫聯絡方式";
-  else if (v.contact.length > CLAIM_LIMITS.contact) errors.contact = `聯絡方式最多 ${CLAIM_LIMITS.contact} 字`;
+  if (!v.email) errors.email = "請填寫 Email，管理員會用它聯絡你";
+  else if (!isValidEmail(v.email)) errors.email = "Email 格式不正確，例如 name@example.com";
+
+  if (v.contact.length > CLAIM_LIMITS.contact) errors.contact = `其他聯絡方式最多 ${CLAIM_LIMITS.contact} 字`;
 
   if (!v.description) errors.description = "請自行描述物品的特殊特徵";
   else if (v.description.length < CLAIM_LIMITS.descMin) errors.description = `特徵描述至少 ${CLAIM_LIMITS.descMin} 字，請盡量具體`;
@@ -160,6 +163,7 @@ export function createClaim(itemId, data, user) {
     claimantId: user.id,
     applicantName: value.applicantName,
     studentId: value.studentId,
+    email: value.email,
     contact: value.contact,
     description: value.description,
     extraInfo: value.extraInfo,

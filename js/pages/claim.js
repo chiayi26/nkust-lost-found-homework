@@ -46,7 +46,7 @@ function renderForm(item) {
     <div class="detail-grid">
       <form id="claim-form" class="panel" novalidate>
         <h2>申請資料</h2>
-        <div class="alert alert-info"><span class="alert-icon">ℹ️</span><div>課堂原型請使用<strong>模擬資料</strong>，不要填寫真實學號或電話。正式系統只會向審核所需人員顯示這些資料。</div></div>
+        <div class="alert alert-info"><span class="alert-icon">ℹ️</span><div>Email 可以填你真正的信箱，只有管理員看得到。<strong>學號與電話請盡量用模擬資料</strong>，只蒐集審核需要的最少資料。資料只存在你自己的瀏覽器，這是課堂展示原型。</div></div>
         <br>
         <div class="form-grid">
           <div class="field" data-field="applicantName">
@@ -59,10 +59,15 @@ function renderForm(item) {
             <input id="studentId" type="text" maxlength="12" value="${escapeHtml(user.studentId || "")}" required>
             <p class="field-error" id="err-studentId"></p>
           </div>
+          <div class="field full" data-field="email">
+            <label for="email">Email<span class="req">*</span></label>
+            <input id="email" type="text" inputmode="email" autocomplete="email" maxlength="100" placeholder="name@example.com" required>
+            <p class="hint">只給管理員聯絡你、安排領取使用，不會公開；系統不會自動寄信。</p>
+            <p class="field-error" id="err-email"></p>
+          </div>
           <div class="field full" data-field="contact">
-            <label for="contact">聯絡方式<span class="req">*</span></label>
-            <input id="contact" type="text" maxlength="${CLAIM_LIMITS.contact}" placeholder="例如：LINE ID：demo_xxx（模擬）" required>
-            <p class="hint">只會提供給管理員安排領取，不會公開。</p>
+            <label for="contact">其他聯絡方式<span class="opt">（選填）</span></label>
+            <input id="contact" type="text" maxlength="${CLAIM_LIMITS.contact}" placeholder="例如：LINE ID">
             <p class="field-error" id="err-contact"></p>
           </div>
           <div class="field full">
@@ -100,6 +105,7 @@ function renderForm(item) {
   const collect = () => ({
     applicantName: $("applicantName").value,
     studentId: $("studentId").value,
+    email: $("email").value,
     contact: $("contact").value,
     description: $("description").value,
     extraInfo: $("extraInfo").value,

@@ -19,6 +19,7 @@ export const visitor = user("visitor"); // 校外人士
 export const validClaim = {
   applicantName: "測試學生 B",
   studentId: "DEMO0002",
+  email: "demo_b@example.com",
   contact: "LINE ID：demo_b（模擬）",
   description: "黑色短夾，內側夾層應該有一張手寫的便條紙。",
   extraInfo: "",

@@ -3,7 +3,7 @@
  * 非公開驗證資訊（lf_secrets）只有管理員函式能讀取。 */
 import { CATEGORIES, CAMPUSES, COLORS, SENSITIVE_CATEGORIES, CLAIM_STATUS } from "./data.js";
 import { load, save, KEYS, genId } from "./storage.js";
-import { todayStr, clean, toHalfWidth } from "./utils.js";
+import { todayStr, clean, toHalfWidth, isValidEmail } from "./utils.js";
 
 export const PUBLIC_FIELDS = Object.freeze([
   "id", "name", "category", "color", "campus", "location", "foundDate", "publicDesc", "photo", "hidden", "createdAt"
@@ -123,6 +123,7 @@ export function validateItemForm(data = {}, today = todayStr()) {
     publicDesc: clean(data.publicDesc),
     photo: data.photo || null,
     photoConfirmed: !!data.photoConfirmed,
+    finderEmail: clean(data.finderEmail).toLowerCase(),
     secret: {
       marks: clean(data.secret?.marks),
       contents: clean(data.secret?.contents),
@@ -163,6 +164,10 @@ export function validateItemForm(data = {}, today = todayStr()) {
     errors.secret = `每項驗證特徵最多 ${ITEM_LIMITS.secret} 字`;
   }
 
+  if (v.finderEmail && !isValidEmail(v.finderEmail)) {
+    errors.finderEmail = "Email 格式不正確，例如 name@example.com（也可以不填）";
+  }
+
   if (v.photo) {
     if (typeof v.photo !== "string" || !v.photo.startsWith("data:image/")) errors.photo = "照片格式不正確";
     else if (v.photo.length > MAX_PHOTO_CHARS) errors.photo = "照片太大，壓縮後需小於 500KB";
@@ -197,7 +202,8 @@ export function createItem(data, user) {
   const items = rawItems();
   items.push(item);
   const secrets = load(KEYS.secrets, {});
-  secrets[item.id] = value.secret;
+  // 拾獲者 Email 與驗證特徵一起存在非公開資料，只有管理員讀得到
+  secrets[item.id] = { ...value.secret, finderEmail: value.finderEmail };
   save(KEYS.items, items);
   save(KEYS.secrets, secrets);
   return { ok: true, item: toPublicItem(item) };

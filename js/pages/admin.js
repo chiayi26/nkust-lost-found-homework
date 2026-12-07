@@ -136,7 +136,8 @@ function claimDetail(c) {
           <h3>📝 申請人描述</h3>
           ${kv("申請人姓名", c.applicantName)}
           ${kv("學號（模擬；校外人士免填）", c.studentId)}
-          ${kv("聯絡方式", c.contact)}
+          ${kv("Email（僅管理員可見）", c.email)}
+          ${kv("其他聯絡方式", c.contact)}
           ${kv("物品特殊特徵描述", c.description)}
           ${kv("其他證明資訊", c.extraInfo)}
           ${c.supplements.map((s, i) => kv(`補充資料 ${i + 1}（${formatDateTime(s.at)}）`, s.text)).join("")}
@@ -147,6 +148,7 @@ function claimDetail(c) {
           ${kv("內部物品或特殊配件", secret.contents)}
           ${kv("其他特徵", secret.other)}
           ${kv("拾獲者", finder ? `${finder.name}（${finder.username}）` : "")}
+          ${kv("拾獲者 Email", secret.finderEmail)}
           <p class="hint">比對重點：申請人是否主動說出未公開的細節，而不只是重複公開描述。</p>
         </section>
       </div>
@@ -252,7 +254,8 @@ function renderItems() {
       ${open ? `<tr class="secret-row"><td colspan="6">
         <strong>特殊標記：</strong>${escapeHtml(s.marks || "—")}<br>
         <strong>內部物品或特殊配件：</strong>${escapeHtml(s.contents || "—")}<br>
-        <strong>其他特徵：</strong>${escapeHtml(s.other || "—")}
+        <strong>其他特徵：</strong>${escapeHtml(s.other || "—")}<br>
+        <strong>拾獲者 Email：</strong>${escapeHtml(s.finderEmail || "—")}
       </td></tr>` : ""}`;
   }).join("");
 

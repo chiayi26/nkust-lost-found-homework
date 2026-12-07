@@ -130,3 +130,19 @@ test("校外人士可以刊登拾獲物品，但仍必須選擇高科大校區",
   assert.ok(bad.errors.campus);
   assert.throws(() => getItemSecret("i1", visitor));
 });
+
+test("拾獲者 Email：選填、格式檢查，存在非公開資料，只有管理員讀得到，搜尋不到", () => {
+  assert.ok(validateItemForm(validItem({ finderEmail: "not-an-email" })).errors.finderEmail);
+  assert.equal(validateItemForm(validItem({ finderEmail: "" })).ok, true);
+  const r = createItem(validItem({ finderEmail: "Finder@Example.com" }), studentB);
+  assert.equal(r.ok, true);
+  assert.equal(JSON.stringify(r.item).includes("example.com"), false);
+  assert.equal(load(KEYS.items).some((i) => JSON.stringify(i).includes("example.com")), false);
+  assert.equal(getItemSecret(r.item.id, admin).finderEmail, "finder@example.com");
+  assert.throws(() => getItemSecret(r.item.id, studentA));
+  assert.equal(searchPublicItems({ keyword: "finder@example.com" }).length, 0);
+});
+
+test("公開欄位仍然不能填 Email", () => {
+  assert.ok(validateItemForm(validItem({ publicDesc: "請寫信給 me@example.com" })).errors.publicDesc);
+});
