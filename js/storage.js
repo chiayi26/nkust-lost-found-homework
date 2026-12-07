@@ -76,6 +76,17 @@ export function resetDemoData() {
   save(KEYS.notifications, seed.notifications);
 }
 
+export const CORRUPT_BACKUP_KEY = "lf_items_corrupt_backup";
+
+/** 第一次使用時載入示範資料。若物品資料已損毀（不是合法 JSON），先把損毀內容備份起來再重置，避免悄悄丟掉使用者的資料。 */
 export function initIfEmpty() {
-  if (load(KEYS.items) == null) resetDemoData();
+  const raw = getBackend().getItem(KEYS.items);
+  if (raw !== null) {
+    try {
+      if (JSON.parse(raw) !== null) return;
+    } catch {
+      try { getBackend().setItem(CORRUPT_BACKUP_KEY, raw); } catch { /* 空間不足時放棄備份，仍要讓網站能用 */ }
+    }
+  }
+  resetDemoData();
 }

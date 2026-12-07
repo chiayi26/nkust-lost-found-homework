@@ -24,9 +24,24 @@ const MIME = {
   ".md": "text/plain; charset=utf-8"
 };
 
+/** 所有回應都帶的安全標頭：禁止猜測類型、禁止被嵌入 iframe（防點擊劫持）、不外洩來源網址 */
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer"
+};
+
+/** 只提供網站需要的檔案：根目錄的 .html、favicon.svg，以及 css/、js/ 底下的檔案。
+ * 其他檔案（server.js、package.json、tests/、docs/、README 等）一律不公開。 */
+const PUBLIC_PATH = /^\/(?:[A-Za-z0-9_-]+\.html|favicon\.svg|(?:css|js)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:css|js))$/;
+
 function send(res, status, body, type = "text/plain; charset=utf-8") {
-  res.writeHead(status, { "Content-Type": type, "X-Content-Type-Options": "nosniff" });
+  res.writeHead(status, { "Content-Type": type, ...SECURITY_HEADERS });
   res.end(body);
+}
+
+function notFound(res) {
+  send(res, 404, "<!doctype html><meta charset=utf-8><title>404</title><p>找不到頁面。<a href='/index.html'>回首頁</a></p>", "text/html; charset=utf-8");
 }
 
 const server = http.createServer(async (req, res) => {
@@ -45,14 +60,16 @@ const server = http.createServer(async (req, res) => {
   if (!filePath.startsWith(ROOT + path.sep) || pathname.split("/").some((seg) => seg.startsWith("."))) {
     return send(res, 403, "Forbidden");
   }
+  // 白名單：不在網站檔案範圍內的一律當作不存在，不透露檔案是否存在
+  if (!PUBLIC_PATH.test(pathname)) return notFound(res);
 
   try {
     const data = await readFile(filePath);
     const type = MIME[path.extname(filePath).toLowerCase()] || "application/octet-stream";
-    res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+    res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store", ...SECURITY_HEADERS });
     res.end(req.method === "HEAD" ? undefined : data);
   } catch {
-    send(res, 404, "<!doctype html><meta charset=utf-8><title>404</title><p>找不到頁面。<a href='/index.html'>回首頁</a></p>", "text/html; charset=utf-8");
+    notFound(res);
   }
 });
 

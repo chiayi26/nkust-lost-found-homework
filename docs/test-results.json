@@ -1,0 +1,1049 @@
+{
+  "date": "2026-12-07T09:19:51.898Z",
+  "node": "v24.16.0",
+  "os": "Windows_NT 10.0.26300",
+  "browsers": [
+    "Chrome",
+    "Edge"
+  ],
+  "summary": {
+    "total": 130,
+    "passed": 130,
+    "failed": 0,
+    "findings": 5
+  },
+  "metrics": {
+    "Chrome": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "pageLoadMs": {
+        "首頁": 27,
+        "失物列表": 82,
+        "物品詳情": 19,
+        "登入": 38,
+        "刊登": 79,
+        "認領": 58,
+        "我的專區": 32,
+        "審核後台": 32
+      },
+      "performance": {
+        "index.html": {
+          "avg": 37,
+          "max": 50
+        },
+        "items.html": {
+          "avg": 34,
+          "max": 51
+        },
+        "item.html?id=i1": {
+          "avg": 29,
+          "max": 33
+        },
+        "login.html": {
+          "avg": 32,
+          "max": 38
+        }
+      }
+    },
+    "scale": {
+      "search": {
+        "ms": 2.17,
+        "hits": 111
+      },
+      "listLoadMs": 295,
+      "cards": 2000
+    },
+    "capacity": {
+      "chars": 4980736,
+      "mb": "4.8",
+      "photos500kb": 7
+    },
+    "Edge": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "pageLoadMs": {
+        "首頁": 37,
+        "失物列表": 90,
+        "物品詳情": 25,
+        "登入": 58,
+        "刊登": 70,
+        "認領": 65,
+        "我的專區": 39,
+        "審核後台": 42
+      },
+      "performance": {
+        "index.html": {
+          "avg": 39,
+          "max": 44
+        },
+        "items.html": {
+          "avg": 37,
+          "max": 47
+        },
+        "item.html?id=i1": {
+          "avg": 28,
+          "max": 31
+        },
+        "login.html": {
+          "avg": 32,
+          "max": 40
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "首頁（index.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "失物列表（items.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "物品詳情（item.html?id=i1）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "登入（login.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "刊登（post.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "認領（claim.html?item=i1）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "我的專區（my.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "審核後台（admin.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-01 搜尋公開資訊「短夾」得到 1 筆",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-01 搜尋隱藏特徵「便條紙」得到 0 筆",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "校區篩選：旗津校區 3 筆",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-02 公開描述含手機號碼、Email 格式錯誤 → 被擋下",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-02 刊登成功並導向詳情頁，狀態待認領",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "離開網站再回來，刊登的物品仍在（同一瀏覽器）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-03 未填 Email 無法送出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-03 送出後顯示「認領申請已送出，等待管理員審核」且說明不代表成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "認領後公開狀態為「認領處理中」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-04 管理員看得到申請描述、雙方 Email 與驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "UC-04 拒絕未填理由 → 顯示錯誤、狀態不變",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "認領者看到管理員的補充要求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "補充後回到待審核",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "審核通過後「確認完成領取」預設停用（需現場核對）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "審核通過時公開狀態仍是「認領處理中」，不是已領回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "勾選現場核對後按鈕啟用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "完成領取後公開狀態為「已領回」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "通知：認領申請已送出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "通知：管理員要求補充資料",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "通知：認領申請審核通過",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "通知：物品已完成領取",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "系統測試",
+      "name": "通知內容不含 Email",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "360px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "360px 寬：items.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "360px 寬：item.html?id=i1 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "360px 寬：login.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "360px 寬：漢堡選單顯示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "768px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "768px 寬：items.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "768px 寬：item.html?id=i1 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "768px 寬：login.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "768px 寬：漢堡選單顯示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：items.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：item.html?id=i1 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：login.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：漢堡選單隱藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "易用性",
+      "name": "所有表單控制項都有對應的標籤（label）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "易用性",
+      "name": "刊登表單空白送出：顯示 8 項以上錯誤訊息，並有失敗提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "易用性",
+      "name": "認領表單空白送出：顯示 5 項錯誤訊息（學號、Email、描述、同意）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "易用性",
+      "name": "導航：35 個不同的站內連結全部可開啟",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "易用性",
+      "name": "頁面有 lang 屬性、恰好 1 個 h1、圖片都有 alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能",
+      "name": "index.html 載入完成時間平均 37 ms、最慢 50 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能",
+      "name": "items.html 載入完成時間平均 34 ms、最慢 51 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能",
+      "name": "item.html?id=i1 載入完成時間平均 29 ms、最慢 33 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能",
+      "name": "login.html 載入完成時間平均 32 ms、最慢 38 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能",
+      "name": "2000 筆物品的關鍵字搜尋平均 2.17 ms（門檻 50 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能",
+      "name": "2000 筆物品的列表頁載入 295 ms（門檻 3000 ms），共 2000 張卡片",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能・容量",
+      "name": "localStorage 約可存 4.8M 字元（約 7 張壓縮後 500KB 的照片）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "效能・容量",
+      "name": "儲存空間不足時：給出明確訊息、不留下半筆資料",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "可靠性・容錯",
+      "name": "認領資料損毀（非 JSON）時，admin.html 不會出現未捕捉的錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "可靠性・容錯",
+      "name": "通知資料損毀（非 JSON）時，my.html 不會出現未捕捉的錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "可靠性・容錯",
+      "name": "登入狀態損毀（非 JSON）時，index.html 不會出現未捕捉的錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "可靠性・容錯",
+      "name": "物品資料損毀時頁面仍可開啟、無未捕捉錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "可靠性・容錯",
+      "name": "物品資料損毀時，損毀內容會先備份到 lf_items_corrupt_backup 再重置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安發現",
+      "name": "F-05 物品資料損毀時會重置為示範資料（原資料已備份，但介面沒有還原功能）",
+      "ok": true,
+      "finding": true,
+      "reproduced": true,
+      "detail": "損毀後列表顯示 22 筆"
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "訪客瀏覽首頁、列表與全部 22 個物品詳情：沒有出現任何驗證特徵（共比對 62 筆）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "學生 B瀏覽首頁、列表與全部 22 個物品詳情：沒有出現任何驗證特徵（共比對 62 筆）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "XSS：惡意字串寫入物品、申請、通知、驗證特徵後，在 7 個頁面都被跳脫，沒有執行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "訪客開啟審核後台 → 導向登入頁",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "訪客開啟認領頁 → 導向登入頁",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "訪客開啟刊登頁 → 導向登入頁",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "一般學生開啟審核後台 → 權限不足",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "校外人士開啟審核後台 → 權限不足",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "拾獲者直接開自己物品的認領頁 → 被擋下",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "已下架物品的網址，訪客看到「找不到」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安測試",
+      "name": "登入後導回網址若是外部網站 → 不會跳轉到外部",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安發現",
+      "name": "F-01 竄改 localStorage 的登入狀態即可成為管理員（沒有伺服器端驗證）",
+      "ok": true,
+      "finding": true,
+      "reproduced": true,
+      "detail": "原型限制，正式上線須改為伺服器端驗證"
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安發現",
+      "name": "F-02 任何人用開發者工具都能讀到 lf_secrets 內的驗證特徵與 Email",
+      "ok": true,
+      "finding": true,
+      "reproduced": true,
+      "detail": "原型限制，正式上線須由後端控管"
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安發現",
+      "name": "F-03 示範帳號密碼寫在前端程式碼中，任何人可從 /js/data.js 讀到",
+      "ok": true,
+      "finding": true,
+      "reproduced": true,
+      "detail": "原型限制，僅供課堂展示"
+    },
+    {
+      "browser": "Chrome",
+      "category": "資安發現",
+      "name": "F-04 連續 12 次登入失敗後仍可立即登入（沒有失敗次數限制）",
+      "ok": true,
+      "finding": true,
+      "reproduced": true,
+      "detail": "錯誤嘗試 12 次"
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "Chrome：整個測試過程沒有未捕捉的 JavaScript 錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "首頁（index.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "失物列表（items.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "物品詳情（item.html?id=i1）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "登入（login.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "刊登（post.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "認領（claim.html?item=i1）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "我的專區（my.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "審核後台（admin.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-01 搜尋公開資訊「短夾」得到 1 筆",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-01 搜尋隱藏特徵「便條紙」得到 0 筆",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "校區篩選：旗津校區 3 筆",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-02 公開描述含手機號碼、Email 格式錯誤 → 被擋下",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-02 刊登成功並導向詳情頁，狀態待認領",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "離開網站再回來，刊登的物品仍在（同一瀏覽器）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-03 未填 Email 無法送出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-03 送出後顯示「認領申請已送出，等待管理員審核」且說明不代表成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "認領後公開狀態為「認領處理中」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-04 管理員看得到申請描述、雙方 Email 與驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "UC-04 拒絕未填理由 → 顯示錯誤、狀態不變",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "認領者看到管理員的補充要求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "補充後回到待審核",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "審核通過後「確認完成領取」預設停用（需現場核對）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "審核通過時公開狀態仍是「認領處理中」，不是已領回",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "勾選現場核對後按鈕啟用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "完成領取後公開狀態為「已領回」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "通知：認領申請已送出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "通知：管理員要求補充資料",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "通知：認領申請審核通過",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "通知：物品已完成領取",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "系統測試",
+      "name": "通知內容不含 Email",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "360px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "360px 寬：items.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "360px 寬：item.html?id=i1 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "360px 寬：login.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "360px 寬：漢堡選單顯示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "768px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "768px 寬：items.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "768px 寬：item.html?id=i1 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "768px 寬：login.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "768px 寬：漢堡選單顯示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：items.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：item.html?id=i1 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：login.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "相容性・響應式",
+      "name": "1280px 寬：漢堡選單隱藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "易用性",
+      "name": "所有表單控制項都有對應的標籤（label）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "易用性",
+      "name": "刊登表單空白送出：顯示 8 項以上錯誤訊息，並有失敗提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "易用性",
+      "name": "認領表單空白送出：顯示 5 項錯誤訊息（學號、Email、描述、同意）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "易用性",
+      "name": "導航：35 個不同的站內連結全部可開啟",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "易用性",
+      "name": "頁面有 lang 屬性、恰好 1 個 h1、圖片都有 alt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "效能",
+      "name": "index.html 載入完成時間平均 39 ms、最慢 44 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "效能",
+      "name": "items.html 載入完成時間平均 37 ms、最慢 47 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "效能",
+      "name": "item.html?id=i1 載入完成時間平均 28 ms、最慢 31 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "效能",
+      "name": "login.html 載入完成時間平均 32 ms、最慢 40 ms（門檻 1000 ms）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "Edge：整個測試過程沒有未捕捉的 JavaScript 錯誤",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

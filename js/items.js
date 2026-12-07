@@ -199,13 +199,19 @@ export function createItem(data, user) {
     hidden: false,
     createdAt: new Date().toISOString()
   };
-  const items = rawItems();
-  items.push(item);
-  const secrets = load(KEYS.secrets, {});
+  const items = [...rawItems(), item];
+  const prevSecrets = load(KEYS.secrets, {});
   // 拾獲者 Email 與驗證特徵一起存在非公開資料，只有管理員讀得到
-  secrets[item.id] = { ...value.secret, finderEmail: value.finderEmail };
-  save(KEYS.items, items);
-  save(KEYS.secrets, secrets);
+  const nextSecrets = { ...prevSecrets, [item.id]: { ...value.secret, finderEmail: value.finderEmail } };
+  // 兩份資料要一起成功：先寫驗證特徵，再寫公開資料；公開資料寫入失敗（例如儲存空間不足）就還原驗證特徵，
+  // 避免留下「看得到卻沒有驗證特徵可比對」的半筆物品
+  save(KEYS.secrets, nextSecrets);
+  try {
+    save(KEYS.items, items);
+  } catch (err) {
+    try { save(KEYS.secrets, prevSecrets); } catch { /* 還原失敗時至少不影響公開資料 */ }
+    throw err;
+  }
   return { ok: true, item: toPublicItem(item) };
 }
 

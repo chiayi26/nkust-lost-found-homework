@@ -221,8 +221,12 @@ sequenceDiagram
         P-->>F: 欄位下方顯示錯誤
     else 驗證成功
         P->>I: createItem(data, user)
+        I->>S: save("lf_secrets", 驗證特徵與拾獲者 Email)
         I->>S: save("lf_items", 公開資料)
-        I->>S: save("lf_secrets", 驗證特徵)
+        opt 公開資料寫入失敗（例如儲存空間不足）
+            I->>S: 還原 lf_secrets，避免留下半筆資料
+            I-->>P: 丟出「儲存空間不足」錯誤
+        end
         I-->>P: 公開物品
         P-->>F: 顯示成功並開啟物品詳情
     end

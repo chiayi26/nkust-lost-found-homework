@@ -146,15 +146,21 @@ npm start
 開啟 <http://localhost:3000>。按 `Ctrl + C` 停止。
 
 - ES Modules 不能直接雙擊 HTML 用 `file://` 開啟，請使用上述伺服器，或 VS Code 的 Live Server 擴充功能。
-- 手機在同一個區網測試：`$env:HOST="0.0.0.0"; npm start`，再用手機開啟 `http://電腦IP:3000`。
+- 手機在同一個區網測試：伺服器預設監聽所有網路介面，直接用手機開啟 `http://電腦IP:3000`。
 
 ### 測試
 
 ```powershell
-npm test
+npm test               # 單元、邊界值、整合、伺服器測試（86 項）
+npm run test:coverage  # 程式碼覆蓋率
+npm run test:scan      # 原始碼安全靜態掃描
+npm run test:e2e       # 瀏覽器端測試（需本機有 Chrome 或 Edge）：系統、響應式、易用性、效能、資安
+npm run test:all       # 以上依序執行（不含覆蓋率）
 ```
 
-手動測試清單見 [docs/TESTING.md](docs/TESTING.md)。
+- 完整的測試設計、結果與發現的問題見 [hw5.md（測試報告）](hw5.md)。
+- 手動測試清單見 [docs/TESTING.md](docs/TESTING.md)。
+- 瀏覽器端測試的逐項結果會寫到 [docs/test-results.json](docs/test-results.json)。
 
 ### 示範帳號（虛構）
 
@@ -190,10 +196,14 @@ npm test
 │  ├─ notifications.js     站內通知
 │  ├─ utils.js  image.js  ui.js
 │  └─ pages/*.js           各頁面程式
-├─ tests/*.test.js         自動化測試
+├─ tests/
+│  ├─ *.test.js            單元、邊界值、整合、伺服器測試
+│  ├─ static-scan.mjs      原始碼安全靜態掃描
+│  └─ e2e/run.mjs          瀏覽器端測試（Chrome／Edge）
 ├─ docs/TESTING.md         手動測試清單
+├─ docs/test-results.json  瀏覽器端測試的逐項結果
 ├─ server.js  package.json
-└─ README.md  hw3.md  hw4.md
+└─ README.md  hw3.md  hw4.md  hw5.md
 ```
 
 ### 安全與隱私規則（實作對照）
