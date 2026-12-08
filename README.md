@@ -159,6 +159,7 @@ npm run test:all       # 以上依序執行（不含覆蓋率）
 ```
 
 - 完整的測試設計、結果與發現的問題見 [test.md（測試報告）](test.md)。
+- 螢幕設計與分鏡板見 [hw6.md](hw6.md)，資料庫設計（ERD）見 [hw7.md](hw7.md)。
 - 手動測試清單見 [docs/TESTING.md](docs/TESTING.md)。
 - 瀏覽器端測試的逐項結果會寫到 [docs/test-results.json](docs/test-results.json)。
 
@@ -203,7 +204,7 @@ npm run test:all       # 以上依序執行（不含覆蓋率）
 ├─ docs/TESTING.md         手動測試清單
 ├─ docs/test-results.json  瀏覽器端測試的逐項結果
 ├─ server.js  package.json
-└─ README.md  hw3.md  hw4.md  test.md
+└─ README.md  hw3.md  hw4.md  hw6.md  hw7.md  test.md
 ```
 
 ### 安全與隱私規則（實作對照）
