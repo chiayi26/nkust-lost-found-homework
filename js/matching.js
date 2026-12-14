@@ -13,6 +13,8 @@ import { toHalfWidth } from "./utils.js";
 export const MATCH_WEIGHTS = Object.freeze({ category: 30, campus: 20, date: 20, color: 15, keyword: 15 });
 export const MATCH_THRESHOLD = 50;
 export const MAX_MATCHES = 5;
+/** 使用者常常記不清楚確切的遺失日（表單預設也是今天），所以拾獲日比遺失日早 3 天以內仍列入參考；更早就不可能是這一件 */
+export const DATE_TOLERANCE_DAYS = 3;
 
 const STOP_WORDS = ["拾獲", "附近", "遺失", "不見", "物品", "一個", "一件", "一支", "一把", "一張", "大約", "可能", "前天", "昨天", "今天"];
 const FUZZY_COLORS = ["多色", "其他"];
@@ -71,7 +73,8 @@ export function scoreMatch(report, item) {
   const diff = dayNumber(item.foundDate) - dayNumber(report.lostDate);
   const ds = dateScore(diff);
   if (ds > 0) add("date", Math.round(W.date * ds), diff === 0 ? "拾獲日期就是你遺失的當天" : `拾獲日期在你遺失後 ${diff} 天`);
-  else if (diff < 0) notes.push("此物品的拾獲日期早於你的遺失日期");
+  else if (diff < 0 && diff >= -DATE_TOLERANCE_DAYS) add("date", Math.round(W.date * 0.25), `拾獲日期比你登記的遺失日早 ${-diff} 天（可能是日期記不清，僅供參考）`);
+  else if (diff < 0) notes.push("此物品的拾獲日期早於你的遺失日期太多");
   else notes.push(`此物品在你遺失後 ${diff} 天才被拾獲，時間差距較大`);
 
   // 顏色
@@ -100,8 +103,8 @@ export function recommendFor(report) {
     const status = derivePublicStatus(item.id, claims);
     if (status === PUBLIC_STATUS.RETURNED) continue; // 已領回的不推薦
     if (finderOf.get(item.id) === report.ownerId) continue; // 不推薦自己拾獲的物品
-    // 物品在失主「最後看到它」之前就被撿到，不可能是這一件：直接排除（否則「其他」類別＋同校區＋同顏色剛好 50 分會誤報）
-    if (item.foundDate < report.lostDate) continue;
+    // 物品比失主登記的遺失日早很多就被撿到，不可能是這一件：直接排除（容許 DATE_TOLERANCE_DAYS 天的誤差）
+    if (dayNumber(item.foundDate) - dayNumber(report.lostDate) < -DATE_TOLERANCE_DAYS) continue;
     const r = scoreMatch(report, item);
     if (r.score >= MATCH_THRESHOLD) out.push({ item, status, ...r });
   }

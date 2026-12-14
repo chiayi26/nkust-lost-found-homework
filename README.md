@@ -154,7 +154,7 @@ npm start
 ### 測試
 
 ```powershell
-npm test               # 單元、邊界值、整合、伺服器、配對、統計與金鑰檢查測試（126 項）
+npm test               # 單元、邊界值、整合、伺服器、配對、統計與金鑰檢查測試（127 項）
 npm run test:coverage  # 程式碼覆蓋率
 npm run test:secrets   # 檢查要提交的檔案有沒有夾帶金鑰、資料庫密碼（提交到 GitHub 前建議先跑）
 npm run test:scan      # 原始碼安全靜態掃描

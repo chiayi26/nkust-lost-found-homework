@@ -152,6 +152,12 @@ async function features(b) {
   await b.go("my.html#notices");
   check("智慧配對", "新登記的配對也進入通知中心", (await b.text()).includes("藍牙耳機盒"));
 
+  await b.go("lost.html");
+  await b.ev(`const $=(i)=>document.getElementById(i); $('name').value='黑色皮夾'; $('category').value='wallet'; $('color').value='黑色'; $('campus').value='建工校區'; $('location').value='圖書館'; $('description').value='黑色短夾'; $('lost-form').requestSubmit();`);
+  await sleep(700);
+  await b.go("my.html#lost");
+  check("智慧配對", "用表單預設的遺失日期（今天）登記，昨天撿到的黑色短夾仍會被推薦並說明日期差", await b.ev(`const card=[...document.querySelectorAll('.lost-card')].find(c=>c.textContent.includes('黑色皮夾')); return !!card && card.textContent.includes('黑色短夾') && card.textContent.includes('早 1 天')`));
+
   /* --- 隱私：遺失登記只有本人看得到 --- */
   await b.go("items.html?q=" + encodeURIComponent("只剩左耳"));
   check("遺失登記", "公開搜尋找不到遺失登記的描述", (await itemCount(b)) === 0);

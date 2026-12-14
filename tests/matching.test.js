@@ -54,7 +54,9 @@ test("日期：當天到 3 天 20、4–7 天 15、8–14 天 10、15–30 天 5
   assert.equal(at("2026-06-25"), 5);
   assert.equal(at("2026-07-10"), 5);
   assert.equal(at("2026-07-11"), 0);
-  assert.equal(at("2026-06-09"), 0, "拾獲日早於遺失日");
+  assert.equal(at("2026-06-09"), 5, "早 1 天：可能是日期記不清，給 5 分");
+  assert.equal(at("2026-06-07"), 5, "早 3 天：仍在容許範圍");
+  assert.equal(at("2026-06-06"), 0, "早 4 天：不給分");
   const early = scoreMatch(lost(), item({ foundDate: "2026-06-01" }));
   assert.ok(early.notes.some((n) => n.includes("早於")));
 });
@@ -167,7 +169,18 @@ test("效能：2000 筆物品、5 筆遺失登記的配對在 1 秒內完成", (
   const ms = performance.now() - t;
   assert.ok(ms < 1000, `5 筆配對花了 ${Math.round(ms)} ms`);
 });
-test("拾獲日期早於遺失日期的物品不會被推薦，即使其他條件都符合", () => {
+test("使用者用表單預設的「今天」登記遺失，昨天或前幾天撿到的相符物品仍會被推薦", () => {
+  const base = { id: "r", ownerId: "someone", name: "黑色錢包", category: "wallet", color: "黑色", campus: "建工校區", location: "圖書館", description: "黑色短夾" };
+  const today = recommendFor({ ...base, lostDate: daysAgo(0) });
+  assert.equal(today[0]?.item.id, "i1", "遺失日是今天，黑色短夾（昨天拾獲）要被推薦");
+  assert.ok(today[0].reasons.some((r) => r.key === "date" && r.text.includes("早 1 天")), "並說明日期差一天");
+  assert.ok(today[0].score >= 80, String(today[0].score));
+  // 容許誤差之外（早 4 天以上）才排除
+  assert.equal(recommendFor({ ...base, name: "耳機", category: "3c", color: "白色", campus: "燕巢校區", description: "耳機盒", location: "資訊大樓", lostDate: daysAgo(0) }).some((r) => r.item.id === "i2"), true, "早 2 天可以");
+  assert.equal(recommendFor({ ...base, name: "耳機", category: "3c", color: "白色", campus: "燕巢校區", description: "耳機盒", location: "資訊大樓", lostDate: daysAgo(-3) }).some((r) => r.item.id === "i2"), false, "早 5 天不行");
+});
+
+test("拾獲日期比遺失日期早太多的物品不會被推薦，即使其他條件都符合", () => {
   // 「其他」類別（15）＋同校區（20）＋同顏色（15）＋關鍵字「眼鏡」已達門檻，但物品在遺失日之前就被撿到
   const report = { id: "r", ownerId: "someone", name: "眼鏡", category: "wallet", color: "黑色", campus: "建工校區", lostDate: daysAgo(2), location: "圖書館", description: "黑框眼鏡" };
   const early = { id: "i22", name: "黑色眼鏡盒", category: "other", color: "黑色", campus: "建工校區", location: "工學院中庭", foundDate: daysAgo(23), publicDesc: "黑色眼鏡盒" };

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T07:09:57.950Z",
+  "date": "2026-12-14T07:49:15.871Z",
   "node": "v24.16.0",
   "os": "Windows_NT 10.0.26300",
   "browsers": [
@@ -7,8 +7,8 @@
     "Edge"
   ],
   "summary": {
-    "total": 240,
-    "passed": 240,
+    "total": 242,
+    "passed": 242,
     "failed": 0,
     "findings": 5
   },
@@ -16,43 +16,43 @@
     "Chrome": {
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "pageLoadMs": {
-        "首頁": 84,
-        "失物列表": 103,
-        "物品詳情": 25,
-        "登入": 75,
-        "刊登": 68,
-        "認領": 63,
-        "我的專區": 57,
-        "登記遺失": 33,
-        "我的遺失登記": 27,
-        "儀表板": 40,
-        "審核後台": 33
+        "首頁": 36,
+        "失物列表": 116,
+        "物品詳情": 57,
+        "登入": 72,
+        "刊登": 76,
+        "認領": 84,
+        "我的專區": 50,
+        "登記遺失": 41,
+        "我的遺失登記": 36,
+        "儀表板": 31,
+        "審核後台": 45
       },
       "performance": {
         "index.html": {
-          "avg": 43,
-          "max": 53
+          "avg": 39,
+          "max": 51
         },
         "items.html": {
-          "avg": 44,
-          "max": 55
+          "avg": 39,
+          "max": 44
         },
         "item.html?id=i1": {
-          "avg": 75,
-          "max": 95
+          "avg": 27,
+          "max": 29
         },
         "login.html": {
-          "avg": 51,
-          "max": 79
+          "avg": 30,
+          "max": 38
         }
       }
     },
     "scale": {
       "search": {
-        "ms": 2.17,
+        "ms": 2.04,
         "hits": 111
       },
-      "listLoadMs": 435,
+      "listLoadMs": 313,
       "cards": 2000
     },
     "capacity": {
@@ -64,33 +64,33 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
       "pageLoadMs": {
         "首頁": 37,
-        "失物列表": 90,
-        "物品詳情": 40,
-        "登入": 55,
-        "刊登": 67,
+        "失物列表": 100,
+        "物品詳情": 28,
+        "登入": 54,
+        "刊登": 72,
         "認領": 61,
-        "我的專區": 28,
-        "登記遺失": 49,
-        "我的遺失登記": 31,
-        "儀表板": 27,
-        "審核後台": 38
+        "我的專區": 53,
+        "登記遺失": 38,
+        "我的遺失登記": 37,
+        "儀表板": 31,
+        "審核後台": 47
       },
       "performance": {
         "index.html": {
-          "avg": 112,
-          "max": 127
+          "avg": 105,
+          "max": 139
         },
         "items.html": {
-          "avg": 127,
-          "max": 188
+          "avg": 135,
+          "max": 206
         },
         "item.html?id=i1": {
-          "avg": 87,
-          "max": 99
+          "avg": 84,
+          "max": 88
         },
         "login.html": {
-          "avg": 97,
-          "max": 108
+          "avg": 88,
+          "max": 105
         }
       }
     }
@@ -429,6 +429,13 @@
       "browser": "Chrome",
       "category": "智慧配對",
       "name": "新登記的配對也進入通知中心",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "用表單預設的遺失日期（今天）登記，昨天撿到的黑色短夾仍會被推薦並說明日期差",
       "ok": true,
       "detail": ""
     },
@@ -834,42 +841,42 @@
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "index.html 載入完成時間平均 43 ms、最慢 53 ms（門檻 1000 ms）",
+      "name": "index.html 載入完成時間平均 39 ms、最慢 51 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "items.html 載入完成時間平均 44 ms、最慢 55 ms（門檻 1000 ms）",
+      "name": "items.html 載入完成時間平均 39 ms、最慢 44 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "item.html?id=i1 載入完成時間平均 75 ms、最慢 95 ms（門檻 1000 ms）",
+      "name": "item.html?id=i1 載入完成時間平均 27 ms、最慢 29 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "login.html 載入完成時間平均 51 ms、最慢 79 ms（門檻 1000 ms）",
+      "name": "login.html 載入完成時間平均 30 ms、最慢 38 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "2000 筆物品的關鍵字搜尋平均 2.17 ms（門檻 50 ms）",
+      "name": "2000 筆物品的關鍵字搜尋平均 2.04 ms（門檻 50 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "2000 筆物品的列表頁載入 435 ms（門檻 3000 ms），共 2000 張卡片",
+      "name": "2000 筆物品的列表頁載入 313 ms（門檻 3000 ms），共 2000 張卡片",
       "ok": true,
       "detail": ""
     },
@@ -1389,6 +1396,13 @@
     },
     {
       "browser": "Edge",
+      "category": "智慧配對",
+      "name": "用表單預設的遺失日期（今天）登記，昨天撿到的黑色短夾仍會被推薦並說明日期差",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
       "category": "遺失登記",
       "name": "公開搜尋找不到遺失登記的描述",
       "ok": true,
@@ -1789,28 +1803,28 @@
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "index.html 載入完成時間平均 112 ms、最慢 127 ms（門檻 1000 ms）",
+      "name": "index.html 載入完成時間平均 105 ms、最慢 139 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "items.html 載入完成時間平均 127 ms、最慢 188 ms（門檻 1000 ms）",
+      "name": "items.html 載入完成時間平均 135 ms、最慢 206 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "item.html?id=i1 載入完成時間平均 87 ms、最慢 99 ms（門檻 1000 ms）",
+      "name": "item.html?id=i1 載入完成時間平均 84 ms、最慢 88 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "login.html 載入完成時間平均 97 ms、最慢 108 ms（門檻 1000 ms）",
+      "name": "login.html 載入完成時間平均 88 ms、最慢 105 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
