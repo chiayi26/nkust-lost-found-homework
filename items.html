@@ -38,6 +38,28 @@
             <button class="btn btn-primary" type="submit">搜尋</button>
             <button class="btn btn-outline" type="button" id="f-clear">清除</button>
           </div>
+          <details class="more-filters" id="more-filters">
+            <summary>更多篩選：顏色、拾獲日期、認領狀態 <span class="count-dot" id="more-count" hidden>0</span></summary>
+            <div class="more-grid">
+              <div class="field">
+                <label for="f-color">顏色</label>
+                <select id="f-color" name="color"><option value="">全部顏色</option></select>
+              </div>
+              <div class="field">
+                <label for="f-from">拾獲日期（起）</label>
+                <input id="f-from" name="from" type="date">
+              </div>
+              <div class="field">
+                <label for="f-to">拾獲日期（迄）</label>
+                <input id="f-to" name="to" type="date">
+              </div>
+              <div class="field">
+                <label for="f-status">認領狀態</label>
+                <select id="f-status" name="status"><option value="">全部狀態</option></select>
+              </div>
+            </div>
+            <p class="field-error" id="err-range" aria-live="polite"></p>
+          </details>
         </form>
         <div class="chip-row" id="campus-chips" aria-label="快速校區篩選"></div>
         <div class="chip-row" id="cat-chips" aria-label="快速類別篩選"></div>
@@ -45,7 +67,11 @@
 
       <div class="result-info">
         <span id="result-count" aria-live="polite"></span>
-        <a class="btn btn-sm btn-accent" href="post.html">➕ 刊登拾獲物品</a>
+        <div class="sort-box">
+          <label for="f-sort">排序</label>
+          <select id="f-sort" name="sort"></select>
+          <a class="btn btn-sm btn-accent" href="post.html">➕ 刊登拾獲物品</a>
+        </div>
       </div>
       <div class="item-grid" id="result-grid"></div>
     </section>

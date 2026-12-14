@@ -66,21 +66,40 @@ export function getLatestPublicItems(n = 6) {
   return sortByNewest(listPublicItems()).slice(0, n);
 }
 
-/** 公開搜尋：只比對公開欄位，永遠不讀 lf_secrets */
-export function searchPublicItems({ keyword = "", category = "", campus = "" } = {}) {
+export const SORT_OPTIONS = Object.freeze({ newest: "最新拾獲", oldest: "最早拾獲", name: "名稱排序" });
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * 公開搜尋與篩選：只比對公開欄位，永遠不讀 lf_secrets。
+ * 條件可任意組合：關鍵字、類別、校區、顏色、拾獲日期區間、公開狀態；sort 為排序方式。
+ * 格式不正確的條件會被忽略。
+ */
+export function searchPublicItems({ keyword = "", category = "", campus = "", color = "", dateFrom = "", dateTo = "", status = "", sort = "newest" } = {}) {
   const terms = toHalfWidth(keyword).toLowerCase().split(/\s+/).filter(Boolean);
+  const from = DATE_RE.test(dateFrom) ? dateFrom : "";
+  const to = DATE_RE.test(dateTo) ? dateTo : "";
+  const wantStatus = Object.values(PUBLIC_STATUS).includes(status) ? status : "";
+  const statuses = wantStatus ? statusMap() : null;
+
   const results = listPublicItems().filter((it) => {
     if (category && it.category !== category) return false;
     if (campus && it.campus !== campus) return false;
+    if (color && it.color !== color) return false;
+    if (from && it.foundDate < from) return false;
+    if (to && it.foundDate > to) return false;
+    if (wantStatus && statuses[it.id] !== wantStatus) return false;
     if (!terms.length) return true;
     const haystack = [it.name, categoryName(it.category), it.color, it.campus, it.location, it.publicDesc]
       .join(" ")
       .toLowerCase();
     return terms.every((t) => haystack.includes(t));
   });
-  return sortByNewest(results);
-}
 
+  const newest = sortByNewest(results);
+  if (sort === "oldest") return [...newest].reverse();
+  if (sort === "name") return [...results].sort((a, b) => a.name.localeCompare(b.name, "zh-Hant") || b.foundDate.localeCompare(a.foundDate));
+  return newest;
+}
 /* ---------- 公開狀態 ---------- */
 /** 由認領申請推算公開狀態（不透露申請人或細節） */
 export function derivePublicStatus(itemOrId, claims = rawClaims()) {

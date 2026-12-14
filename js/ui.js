@@ -2,6 +2,7 @@
 import { initIfEmpty, resetDemoData } from "./storage.js";
 import { currentUser, logout, requireLogin, requireRole, userTypeLabel } from "./auth.js";
 import { unreadCount } from "./notifications.js";
+import { syncMatchesForUser } from "./matching.js";
 import { categoryOf, categoryName, PUBLIC_STATUS } from "./items.js";
 import { CLAIM_STATUS_LABEL } from "./data.js";
 import { escapeHtml } from "./utils.js";
@@ -14,12 +15,15 @@ const FLASH_KEY = "lf_flash";
 export function mountLayout(active = "") {
   initIfEmpty();
   const user = currentUser();
+  // 為失主同步智慧配對：有新的配對就在通知中心新增一則（失敗不影響頁面）
+  if (user?.role === "student") { try { syncMatchesForUser(user.id); } catch { /* 配對失敗不影響瀏覽 */ } }
   const here = currentPageRef();
 
   const navLinks = [
     { key: "home", href: "index.html", label: "首頁" },
     { key: "items", href: "items.html", label: "瀏覽失物" },
-    { key: "post", href: "post.html", label: "刊登拾獲物品" }
+    { key: "post", href: "post.html", label: "刊登拾獲物品" },
+    { key: "lost", href: "lost.html", label: "登記遺失物" }
   ];
   if (user) {
     const n = unreadCount(user.id);

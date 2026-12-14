@@ -1,4 +1,4 @@
-/* 管理員後台：認領審核與物品管理（只有 admin 角色可進入） */
+/* 管理員後台：儀表板、認領審核與物品管理（只有 admin 角色可進入） */
 import { mountLayout, guardPage, escapeHtml, claimStatusBadge, publicStatusBadge, emptyState, toast } from "../ui.js";
 import {
   listAllClaims, countByStatus, transition, CLAIM_STATUS as S, CLAIM_STATUS_LABEL, CLAIM_LIMITS
@@ -7,6 +7,7 @@ import { getPublicItem, getItemRecord, getItemSecret, listItemsForAdmin, setItem
 import { getUserById } from "../auth.js";
 import { PICKUP_INFO } from "../data.js";
 import { formatDateTime } from "../utils.js";
+import { computeStats, OVERDUE_DAYS } from "../stats.js";
 
 mountLayout("admin");
 const admin = guardPage({ role: "admin" });
@@ -29,7 +30,9 @@ if (admin) {
 }
 
 function currentTab() {
-  return location.hash === "#items" ? "items" : "claims";
+  if (location.hash === "#items") return "items";
+  if (location.hash === "#claims") return "claims";
+  return "dashboard";
 }
 
 function render() {
@@ -38,7 +41,9 @@ function render() {
     t.classList.toggle("active", t.dataset.tab === tab);
     t.setAttribute("aria-selected", String(t.dataset.tab === tab));
   });
-  tab === "claims" ? renderClaims() : renderItems();
+  if (tab === "claims") renderClaims();
+  else if (tab === "items") renderItems();
+  else renderDashboard();
 }
 
 /* ---------- 認領審核 ---------- */
@@ -192,6 +197,14 @@ function onClick(e) {
     return;
   }
 
+  const openClaim = e.target.closest("[data-open-claim]");
+  if (openClaim) {
+    state.filter = "ALL";
+    state.selectedId = openClaim.dataset.openClaim;
+    location.hash = "claims";
+    return;
+  }
+
   const act = e.target.closest("[data-action]");
   if (act) return runAction(act.dataset.action);
 
@@ -271,4 +284,103 @@ function renderItems() {
         </table>
       </div>
     </div>`;
+}
+
+/* ---------- 儀表板 ---------- */
+// 注意：這裡必須用 function 宣告（會被提升）。頁面載入時會在檔案最上方就呼叫 render()，
+// 如果寫成 const 箭頭函式，會因為還沒執行到宣告而出現 ReferenceError。
+function pct(n, max) { return max ? Math.round((n / max) * 100) : 0; }
+function fmtPct(n) { return n === null || n === undefined ? "—" : `${n}%`; }
+
+function kpi(icon, label, value, sub = "", tone = "") {
+  return `
+    <div class="kpi ${escapeHtml(tone)}">
+      <span class="kpi-icon" aria-hidden="true">${escapeHtml(icon)}</span>
+      <div>
+        <div class="kpi-value">${escapeHtml(value)}</div>
+        <div class="kpi-label">${escapeHtml(label)}</div>
+        ${sub ? `<div class="kpi-sub">${escapeHtml(sub)}</div>` : ""}
+      </div>
+    </div>`;
+}
+
+function campusRow(c, max) {
+  const label = `${c.campus}：共 ${c.total} 件，待認領 ${c.available}、認領處理中 ${c.processing}、已領回 ${c.returned}`;
+  return `
+    <div class="bar-row">
+      <span class="bar-label">${escapeHtml(c.campus)}</span>
+      <div class="bar-track" role="img" aria-label="${escapeHtml(label)}">
+        <span class="seg seg-available" style="width:${Number(pct(c.available, max))}%"></span><span class="seg seg-processing" style="width:${Number(pct(c.processing, max))}%"></span><span class="seg seg-returned" style="width:${Number(pct(c.returned, max))}%"></span>
+      </div>
+      <span class="bar-num">${escapeHtml(c.total)}</span>
+    </div>`;
+}
+
+function categoryRow(c, max) {
+  return `
+    <li class="rank-row">
+      <span class="rank-no rank-${Number(c.rank)}">${escapeHtml(c.rank)}</span>
+      <span class="rank-name">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</span>
+      <div class="bar-track"><span class="seg seg-category" style="width:${Number(pct(c.count, max))}%"></span></div>
+      <span class="bar-num">${escapeHtml(c.count)}</span>
+    </li>`;
+}
+
+function pendingRow(p) {
+  const mine = p.waitingFor === "admin";
+  return `
+    <li class="pending-row ${p.overdue ? "overdue" : ""}">
+      <div class="pending-main">
+        <strong>${escapeHtml(p.itemName)}</strong>
+        <span class="small muted">申請人 ${escapeHtml(p.applicant)}</span>
+      </div>
+      <div class="pending-meta">
+        ${claimStatusBadge(p.status)}
+        <span class="small ${p.overdue ? "overdue-text" : "muted"}">${p.ageDays === 0 ? "今天更新" : `已等待 ${escapeHtml(p.ageDays)} 天`}${p.overdue ? "・逾期" : ""}</span>
+      </div>
+      <div class="pending-act">
+        ${mine ? `<button class="btn btn-sm btn-primary" data-open-claim="${escapeHtml(p.claimId)}">前往處理</button>` : `<span class="small muted">${escapeHtml(p.waitingLabel)}</span>`}
+      </div>
+    </li>`;
+}
+
+function renderDashboard() {
+  const s = computeStats(admin);
+  const maxCampus = Math.max(1, ...s.byCampus.map((c) => c.total));
+  const maxCat = Math.max(1, ...s.byCategory.map((c) => c.count));
+  const shown = s.pending.slice(0, 8);
+
+  panel.innerHTML = `
+    <div class="kpi-grid">
+      ${kpi("📦", "拾獲物品（上架中）", s.totalItems, s.hiddenItems ? `另有 ${s.hiddenItems} 件已下架` : "")}
+      ${kpi("🟢", "待認領", s.byStatus.available)}
+      ${kpi("🟠", "認領處理中", s.byStatus.processing)}
+      ${kpi("✅", "已領回", s.byStatus.returned, `領回率 ${fmtPct(s.returnRate)}`)}
+      ${kpi("🏆", "認領成功率", fmtPct(s.claims.successRate), s.claims.decided ? `已完成領取 ÷ 已結案 ${s.claims.decided} 件` : "尚無已結案的申請", "tone-good")}
+      ${kpi("⏱️", "平均處理天數", s.claims.avgDaysToComplete === null ? "—" : `${s.claims.avgDaysToComplete} 天`, "從申請到完成領取")}
+      ${kpi("📨", "待處理案件", s.pendingForAdmin, s.overdue ? `其中 ${s.overdue} 件逾期（${OVERDUE_DAYS} 天以上）` : "沒有逾期案件", s.pendingForAdmin ? "tone-warn" : "")}
+      ${kpi("🔎", "遺失登記（進行中）", s.lost.open, `已發出 ${s.lost.matchesNotified} 則配對通知`)}
+    </div>
+
+    <div class="dash-grid">
+      <section class="panel">
+        <h2>🏫 各校區拾獲物品</h2>
+        <div class="legend"><span><i class="seg-available"></i>待認領</span><span><i class="seg-processing"></i>認領處理中</span><span><i class="seg-returned"></i>已領回</span></div>
+        ${s.byCampus.map((c) => campusRow(c, maxCampus)).join("")}
+      </section>
+
+      <section class="panel">
+        <h2>🏅 物品分類排行</h2>
+        <ol class="rank-list">${s.byCategory.map((c) => categoryRow(c, maxCat)).join("")}</ol>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="section-head" style="margin-bottom:8px">
+        <div><h2 style="margin:0">⏳ 待處理案件</h2><p>需要管理員處理的排在前面，等待越久越上面。</p></div>
+      </div>
+      ${shown.length
+        ? `<ul class="pending-list">${shown.map(pendingRow).join("")}</ul>${s.pending.length > shown.length ? `<p class="hint">還有 ${s.pending.length - shown.length} 筆，請到「認領審核」查看。</p>` : ""}`
+        : emptyState("🎉", "目前沒有待處理的案件")}
+    </section>`;
 }

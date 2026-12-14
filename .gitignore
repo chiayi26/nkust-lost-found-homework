@@ -4,3 +4,8 @@ node_modules/
 !.env.example
 .DS_Store
 *.log
+
+# 憑證與私密金鑰檔
+*.pem
+*.key
+secrets/

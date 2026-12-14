@@ -8,6 +8,8 @@ export const KEYS = Object.freeze({
   secrets: "lf_secrets",
   claims: "lf_claims",
   notifications: "lf_notifications",
+  lost: "lf_lost",
+  matches: "lf_matches",
   session: "lf_session"
 });
 
@@ -74,6 +76,8 @@ export function resetDemoData() {
   save(KEYS.secrets, secrets);
   save(KEYS.claims, seed.claims);
   save(KEYS.notifications, seed.notifications);
+  save(KEYS.lost, seed.lost);
+  save(KEYS.matches, []);
 }
 
 export const CORRUPT_BACKUP_KEY = "lf_items_corrupt_backup";

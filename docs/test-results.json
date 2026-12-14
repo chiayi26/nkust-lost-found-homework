@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07T09:19:51.898Z",
+  "date": "2026-12-14T07:09:57.950Z",
   "node": "v24.16.0",
   "os": "Windows_NT 10.0.26300",
   "browsers": [
@@ -7,8 +7,8 @@
     "Edge"
   ],
   "summary": {
-    "total": 130,
-    "passed": 130,
+    "total": 240,
+    "passed": 240,
     "failed": 0,
     "findings": 5
   },
@@ -16,31 +16,34 @@
     "Chrome": {
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "pageLoadMs": {
-        "首頁": 27,
-        "失物列表": 82,
-        "物品詳情": 19,
-        "登入": 38,
-        "刊登": 79,
-        "認領": 58,
-        "我的專區": 32,
-        "審核後台": 32
+        "首頁": 84,
+        "失物列表": 103,
+        "物品詳情": 25,
+        "登入": 75,
+        "刊登": 68,
+        "認領": 63,
+        "我的專區": 57,
+        "登記遺失": 33,
+        "我的遺失登記": 27,
+        "儀表板": 40,
+        "審核後台": 33
       },
       "performance": {
         "index.html": {
-          "avg": 37,
-          "max": 50
+          "avg": 43,
+          "max": 53
         },
         "items.html": {
-          "avg": 34,
-          "max": 51
+          "avg": 44,
+          "max": 55
         },
         "item.html?id=i1": {
-          "avg": 29,
-          "max": 33
+          "avg": 75,
+          "max": 95
         },
         "login.html": {
-          "avg": 32,
-          "max": 38
+          "avg": 51,
+          "max": 79
         }
       }
     },
@@ -49,7 +52,7 @@
         "ms": 2.17,
         "hits": 111
       },
-      "listLoadMs": 295,
+      "listLoadMs": 435,
       "cards": 2000
     },
     "capacity": {
@@ -58,33 +61,36 @@
       "photos500kb": 7
     },
     "Edge": {
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
       "pageLoadMs": {
         "首頁": 37,
         "失物列表": 90,
-        "物品詳情": 25,
-        "登入": 58,
-        "刊登": 70,
-        "認領": 65,
-        "我的專區": 39,
-        "審核後台": 42
+        "物品詳情": 40,
+        "登入": 55,
+        "刊登": 67,
+        "認領": 61,
+        "我的專區": 28,
+        "登記遺失": 49,
+        "我的遺失登記": 31,
+        "儀表板": 27,
+        "審核後台": 38
       },
       "performance": {
         "index.html": {
-          "avg": 39,
-          "max": 44
+          "avg": 112,
+          "max": 127
         },
         "items.html": {
-          "avg": 37,
-          "max": 47
+          "avg": 127,
+          "max": 188
         },
         "item.html?id=i1": {
-          "avg": 28,
-          "max": 31
+          "avg": 87,
+          "max": 99
         },
         "login.html": {
-          "avg": 32,
-          "max": 40
+          "avg": 97,
+          "max": 108
         }
       }
     }
@@ -142,7 +148,28 @@
     {
       "browser": "Chrome",
       "category": "煙霧測試",
-      "name": "審核後台（admin.html）能開啟、有內容、無錯誤",
+      "name": "登記遺失（lost.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "我的遺失登記（my.html#lost）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "儀表板（admin.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "煙霧測試",
+      "name": "審核後台（admin.html#claims）能開啟、有內容、無錯誤",
       "ok": true,
       "detail": ""
     },
@@ -302,6 +329,370 @@
     },
     {
       "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "進站後通知中心出現配對通知，且指出黑色短夾",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "通知顯示符合度百分比與配對原因（類別、校區）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "通知提醒「只是推薦，不代表就是你的物品」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "配對通知有「查看物品」連結",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "通知不含驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "我的遺失登記顯示登記資料與「推薦的拾獲物品」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "推薦卡片有百分比、至少 4 項配對原因與加分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "配對畫面不含驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "點推薦卡片進入物品詳情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "空白表單不能送出，顯示 6 項以上錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "描述含證件／學號等 6 位以上數字被擋下",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "送出後回到「我的遺失登記」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "新登記出現在列表，並推薦「藍牙耳機盒」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "推薦原因包含關鍵字與日期說明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "智慧配對",
+      "name": "新登記的配對也進入通知中心",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "公開搜尋找不到遺失登記的描述",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "其他使用者看不到別人的遺失登記",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "其他使用者沒有收到別人的配對通知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "遺失登記",
+      "name": "結案後顯示「已結案」且不再推薦",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "顏色篩選：黑色 6 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "認領狀態篩選：認領處理中 1 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "認領狀態篩選：已領回 1 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "拾獲日期區間：近 5 天共 5 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "拾獲日期區間：只有起日（近 2 天）2 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "條件可以組合：黑色且待認領且建工校區 3 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "排序：最早拾獲排第一的是黑色眼鏡盒",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "排序：最新拾獲排第一的是黑色短夾",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "排序：名稱排序與網址同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "日期起迄顛倒時顯示提醒並忽略日期條件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "進階條件使用中時「更多篩選」自動展開並顯示數量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "按「清除」回到全部物品",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "篩選排序",
+      "name": "篩選與排序後的列表不含驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "預設顯示儀表板：KPI、各校區、分類排行、待處理案件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "各校區統計 5 列、分類排行 7 列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "種子資料：認領成功率 100%、已領回 1、上架中 22",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "分類排行第一名是「其他」（5 件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "待處理案件列出微積分課本，並有「前往處理」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "「前往處理」切換到認領審核並選取該申請",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "儀表板、認領審核、物品管理三個分頁都能切換",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "儀表板",
+      "name": "一般學生開啟儀表板 → 權限不足，且看不到任何統計",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "375px 寬：lost.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "375px 寬：my.html#lost 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "375px 寬：my.html#notices 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "375px 寬：items.html?color=%E9%BB%91%E8%89%B2 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "375px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "遺失登記表單的送出按鈕固定在畫面底部（sticky）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "表單欄位字級至少 16px（避免 iPhone 自動放大）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "按鈕觸控高度至少 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "列表頁「更多篩選」預設收合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "375px 寬：管理員儀表板沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "儀表板 KPI 在手機版為 2 欄",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
+      "category": "手機版",
+      "name": "768px 寬：管理員儀表板沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Chrome",
       "category": "相容性・響應式",
       "name": "360px 寬：index.html 沒有水平捲軸",
       "ok": true,
@@ -443,28 +834,28 @@
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "index.html 載入完成時間平均 37 ms、最慢 50 ms（門檻 1000 ms）",
+      "name": "index.html 載入完成時間平均 43 ms、最慢 53 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "items.html 載入完成時間平均 34 ms、最慢 51 ms（門檻 1000 ms）",
+      "name": "items.html 載入完成時間平均 44 ms、最慢 55 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "item.html?id=i1 載入完成時間平均 29 ms、最慢 33 ms（門檻 1000 ms）",
+      "name": "item.html?id=i1 載入完成時間平均 75 ms、最慢 95 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "login.html 載入完成時間平均 32 ms、最慢 38 ms（門檻 1000 ms）",
+      "name": "login.html 載入完成時間平均 51 ms、最慢 79 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
@@ -478,7 +869,7 @@
     {
       "browser": "Chrome",
       "category": "效能",
-      "name": "2000 筆物品的列表頁載入 295 ms（門檻 3000 ms），共 2000 張卡片",
+      "name": "2000 筆物品的列表頁載入 435 ms（門檻 3000 ms），共 2000 張卡片",
       "ok": true,
       "detail": ""
     },
@@ -557,7 +948,7 @@
     {
       "browser": "Chrome",
       "category": "資安測試",
-      "name": "XSS：惡意字串寫入物品、申請、通知、驗證特徵後，在 7 個頁面都被跳脫，沒有執行",
+      "name": "XSS：惡意字串寫入物品、申請、通知、驗證特徵後，在 9 個頁面（含遺失登記、儀表板）都被跳脫，沒有執行",
       "ok": true,
       "detail": ""
     },
@@ -712,7 +1103,28 @@
     {
       "browser": "Edge",
       "category": "煙霧測試",
-      "name": "審核後台（admin.html）能開啟、有內容、無錯誤",
+      "name": "登記遺失（lost.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "我的遺失登記（my.html#lost）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "儀表板（admin.html）能開啟、有內容、無錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "煙霧測試",
+      "name": "審核後台（admin.html#claims）能開啟、有內容、無錯誤",
       "ok": true,
       "detail": ""
     },
@@ -872,6 +1284,370 @@
     },
     {
       "browser": "Edge",
+      "category": "智慧配對",
+      "name": "進站後通知中心出現配對通知，且指出黑色短夾",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "通知顯示符合度百分比與配對原因（類別、校區）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "通知提醒「只是推薦，不代表就是你的物品」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "配對通知有「查看物品」連結",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "通知不含驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "我的遺失登記顯示登記資料與「推薦的拾獲物品」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "推薦卡片有百分比、至少 4 項配對原因與加分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "配對畫面不含驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "點推薦卡片進入物品詳情",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "空白表單不能送出，顯示 6 項以上錯誤",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "描述含證件／學號等 6 位以上數字被擋下",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "送出後回到「我的遺失登記」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "新登記出現在列表，並推薦「藍牙耳機盒」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "推薦原因包含關鍵字與日期說明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "智慧配對",
+      "name": "新登記的配對也進入通知中心",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "公開搜尋找不到遺失登記的描述",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "其他使用者看不到別人的遺失登記",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "其他使用者沒有收到別人的配對通知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "遺失登記",
+      "name": "結案後顯示「已結案」且不再推薦",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "顏色篩選：黑色 6 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "認領狀態篩選：認領處理中 1 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "認領狀態篩選：已領回 1 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "拾獲日期區間：近 5 天共 5 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "拾獲日期區間：只有起日（近 2 天）2 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "條件可以組合：黑色且待認領且建工校區 3 件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "排序：最早拾獲排第一的是黑色眼鏡盒",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "排序：最新拾獲排第一的是黑色短夾",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "排序：名稱排序與網址同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "日期起迄顛倒時顯示提醒並忽略日期條件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "進階條件使用中時「更多篩選」自動展開並顯示數量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "按「清除」回到全部物品",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "篩選排序",
+      "name": "篩選與排序後的列表不含驗證特徵",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "預設顯示儀表板：KPI、各校區、分類排行、待處理案件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "各校區統計 5 列、分類排行 7 列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "種子資料：認領成功率 100%、已領回 1、上架中 22",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "分類排行第一名是「其他」（5 件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "待處理案件列出微積分課本，並有「前往處理」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "「前往處理」切換到認領審核並選取該申請",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "儀表板、認領審核、物品管理三個分頁都能切換",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "儀表板",
+      "name": "一般學生開啟儀表板 → 權限不足，且看不到任何統計",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "375px 寬：lost.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "375px 寬：my.html#lost 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "375px 寬：my.html#notices 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "375px 寬：items.html?color=%E9%BB%91%E8%89%B2 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "375px 寬：index.html 沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "遺失登記表單的送出按鈕固定在畫面底部（sticky）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "表單欄位字級至少 16px（避免 iPhone 自動放大）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "按鈕觸控高度至少 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "列表頁「更多篩選」預設收合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "375px 寬：管理員儀表板沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "儀表板 KPI 在手機版為 2 欄",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
+      "category": "手機版",
+      "name": "768px 寬：管理員儀表板沒有水平捲軸",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "browser": "Edge",
       "category": "相容性・響應式",
       "name": "360px 寬：index.html 沒有水平捲軸",
       "ok": true,
@@ -1013,28 +1789,28 @@
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "index.html 載入完成時間平均 39 ms、最慢 44 ms（門檻 1000 ms）",
+      "name": "index.html 載入完成時間平均 112 ms、最慢 127 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "items.html 載入完成時間平均 37 ms、最慢 47 ms（門檻 1000 ms）",
+      "name": "items.html 載入完成時間平均 127 ms、最慢 188 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "item.html?id=i1 載入完成時間平均 28 ms、最慢 31 ms（門檻 1000 ms）",
+      "name": "item.html?id=i1 載入完成時間平均 87 ms、最慢 99 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },
     {
       "browser": "Edge",
       "category": "效能",
-      "name": "login.html 載入完成時間平均 32 ms、最慢 40 ms（門檻 1000 ms）",
+      "name": "login.html 載入完成時間平均 97 ms、最慢 108 ms（門檻 1000 ms）",
       "ok": true,
       "detail": ""
     },

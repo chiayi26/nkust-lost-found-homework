@@ -8,9 +8,10 @@
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=js/*.js --test-coverage-exclude=js/ui.js --test-coverage-exclude=js/image.js tests/*.test.js",
+    "test:secrets": "node scripts/check-secrets.mjs",
     "test:scan": "node tests/static-scan.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
-    "test:all": "npm test && npm run test:scan && npm run test:e2e"
+    "test:all": "npm test && npm run test:secrets && npm run test:scan && npm run test:e2e"
   },
   "engines": {
     "node": ">=20"

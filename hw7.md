@@ -28,6 +28,10 @@ erDiagram
     CLAIM ||--o{ SUPPLEMENT : "補充資料"
     USER ||--o{ NOTIFICATION : "接收"
     CLAIM |o--o{ NOTIFICATION : "觸發"
+    USER ||--o{ LOST_REPORT : "登記"
+    CATEGORY ||--o{ LOST_REPORT : "分類"
+    LOST_REPORT ||--o{ MATCH_RECORD : "配對到"
+    ITEM ||--o{ MATCH_RECORD : "被推薦"
 
     USER {
         string user_id PK "使用者編號"
@@ -120,6 +124,28 @@ erDiagram
         boolean is_read "是否已讀"
         datetime created_at "發送時間"
     }
+
+    LOST_REPORT {
+        string report_id PK "遺失登記編號"
+        string owner_id FK "登記人"
+        string name "物品名稱"
+        string category_id FK "類別"
+        string color "顏色"
+        string campus "遺失校區 含不確定"
+        date lost_date "遺失日期"
+        string location "大致遺失地點"
+        string description "描述 100字內"
+        string status "open或closed"
+        datetime created_at "登記時間"
+        datetime closed_at "結案時間 可為空"
+    }
+
+    MATCH_RECORD {
+        string report_id PK, FK "遺失登記"
+        string item_id PK, FK "被推薦的物品"
+        int score "符合度 0到100"
+        datetime notified_at "通知時間"
+    }
 ```
 
 ### 關係基數說明
@@ -134,13 +160,15 @@ erDiagram
 | CLAIM — STATUS_LOG | 1 對 1..N | 申請建立時至少有一筆歷程（初始為待審核） |
 | CLAIM — SUPPLEMENT | 1 對 0..N | 一筆申請可被要求補充多次 |
 | USER — NOTIFICATION | 1 對 0..N | 通知一定屬於某位接收者 |
-| CLAIM — NOTIFICATION | 0..1 對 0..N | 通知多半由申請觸發，也可能只與物品有關（例如物品被下架） |
+| CLAIM — NOTIFICATION | 0..1 對 0..N | 通知多半由申請觸發，也可能只與物品有關（例如物品被下架，或智慧配對推薦的物品） |
+| USER — LOST_REPORT | 1 對 0..N | 一位使用者可有多筆遺失登記（進行中最多 5 筆） |
+| LOST_REPORT — ITEM（以 MATCH_RECORD 拆解） | N 對 M | 一筆遺失登記可被推薦多件物品，一件物品可被推薦給多位失主，見下一節 |
 
 ---
 
 ## 二、組合實體（Associative Entity）
 
-組合實體用來拆解兩個實體之間的多對多關係，並保存「關係本身」的屬性。本設計有以下 3 個：
+組合實體用來拆解兩個實體之間的多對多關係，並保存「關係本身」的屬性。本設計有以下 4 個：
 
 ### 1. CLAIM（認領申請）：拆解 USER 與 ITEM 的多對多
 
@@ -162,6 +190,15 @@ erDiagram
 - **組合實體**：NOTIFICATION 以 `user_id` 與 `claim_id`（可為空）連結兩邊。
 - **關係本身的屬性**：通知類型、標題、內容、是否已讀與發送時間。
 - **用途**：支援 FR-10 與 UC-07 的未讀數量與已讀標示；對應 hw4 的 `Notification`。
+
+### 4. MATCH_RECORD（配對紀錄）：拆解 LOST_REPORT 與 ITEM 的多對多
+
+- **原本的關係**：一筆遺失登記可能對應多件相似的拾獲物品，一件拾獲物品也可能同時符合多位失主的登記，所以 LOST_REPORT 與 ITEM 是 N 對 M。
+- **組合實體**：MATCH_RECORD 以 `report_id`（指向 LOST_REPORT）與 `item_id`（指向 ITEM）組成複合主鍵。
+- **關係本身的屬性**：符合度 `score` 與通知時間 `notified_at`。複合主鍵同時保證**同一組配對只會通知一次**。
+- **刻意不儲存「配對原因」**：原因由評分函式依當下的公開資料即時計算，物品狀態改變後推薦會跟著更新，不會留下過期的原因。
+- **隱私**：配對只使用 ITEM 的公開欄位，**不讀取 ITEM_SECRET**；MATCH_RECORD 與 LOST_REPORT 只有登記人與管理員可讀。
+- **用途**：支援 FR-12 與 UC-11；對應 hw4 的 `MatchResult`。
 
 > 補充：ITEM_SECRET 是 ITEM 的 1 對 1 **垂直拆分**（為隔離敏感資料而獨立成表），不是組合實體。
 
@@ -279,13 +316,41 @@ erDiagram
 | user_id | String | FK → USER | ✔ | 接收者 |
 | claim_id | String | FK → CLAIM | 否 | 觸發的申請 |
 | item_id | String | FK → ITEM | 否 | 相關物品 |
-| type | Enum |  | ✔ | `SUBMITTED`、`NEED_INFO`、`APPROVED`、`REJECTED`、`COMPLETED` |
+| type | Enum |  | ✔ | `SUBMITTED`、`NEED_INFO`、`APPROVED`、`REJECTED`、`COMPLETED`、`MATCH`（智慧配對） |
 | title | String |  | ✔ | 標題 |
 | body | String |  | ✔ | 內容，不含 Email 與驗證特徵 |
 | is_read | Boolean |  | ✔ | 預設 false |
 | created_at | DateTime |  | ✔ | 發送時間 |
 
 ---
+
+### LOST_REPORT（遺失登記）
+
+| 欄位 | 資料型態 | 鍵 | 必填 | 說明與限制 |
+|---|---|---|---|---|
+| report_id | String | PK | ✔ | 遺失登記編號 |
+| owner_id | String | FK → USER | ✔ | 登記人，管理員帳號不可登記 |
+| name | String(20) |  | ✔ | 物品名稱，不含個資 |
+| category_id | String | FK → CATEGORY | ✔ | 類別 |
+| color | String |  | ✔ | 顏色，12 種選項之一 |
+| campus | String |  | ✔ | 遺失校區：高科大 5 校區之一或「不確定」 |
+| lost_date | Date |  | ✔ | 遺失日期，不可為未來 |
+| location | String(30) |  | ✔ | 大致遺失地點，不含個資 |
+| description | String(100) |  | ✔ | 描述，不含個資；用於關鍵字配對 |
+| status | Enum |  | ✔ | `open`（進行中）或 `closed`（已結案）；每位使用者進行中最多 5 筆 |
+| created_at | DateTime |  | ✔ | 登記時間 |
+| closed_at | DateTime |  | 否 | 結案時間 |
+
+存取限制：只有登記人與管理員可讀，不出現在公開頁面與搜尋；內容含個資偵測。
+
+### MATCH_RECORD（配對紀錄，組合實體）
+
+| 欄位 | 資料型態 | 鍵 | 必填 | 說明與限制 |
+|---|---|---|---|---|
+| report_id | String | PK、FK → LOST_REPORT | ✔ | 遺失登記 |
+| item_id | String | PK、FK → ITEM | ✔ | 被推薦的物品 |
+| score | Integer |  | ✔ | 符合度 0～100，通知門檻為 50 |
+| notified_at | DateTime |  | ✔ | 通知時間；複合主鍵確保同一組配對只通知一次 |
 
 ## 四、與 hw4 類別圖及原型儲存的對應
 
@@ -301,7 +366,10 @@ erDiagram
 | SUPPLEMENT | `Supplement` | `lf_claims` 內的 `supplements` 陣列 | 正規化為獨立資料表 |
 | NOTIFICATION | `Notification` | `lf_notifications` | 一致 |
 
-> 實作時請以實際的 `js/storage.js`、`js/items.js`、`js/claims.js` 欄位為準，若程式欄位名稱與本文件不同，請同步修正其中一邊。
+| LOST_REPORT | `LostReport` | `lf_lost` | 欄位一致；原型的 `ownerId` 對應 `owner_id` |
+| MATCH_RECORD | `MatchResult`（推薦結果為即時計算的值物件） | `lf_matches`（`lostId`、`itemId`、`score`、`notifiedAt`） | 只儲存「已通知過」的組合，用來避免重複通知；分數與原因以即時計算為準 |
+
+> 實作時請以實際的 `js/storage.js`、`js/items.js`、`js/claims.js`、`js/lost.js`、`js/matching.js` 欄位為準，若程式欄位名稱與本文件不同，請同步修正其中一邊。
 
 ---
 
@@ -315,3 +383,4 @@ erDiagram
 6. **刻意保留的重複**：`CLAIM` 保存申請當時的姓名、學號（`applicant_name`、`student_id`），是為了保留申請當下的紀錄，使用者日後修改個人資料時，不影響已送出的申請與列印的領取確認單。
 7. **存取控制**：`ITEM_SECRET` 僅管理員可讀；`CLAIM`、`NOTIFICATION` 只有本人與管理員可讀；原型的 `localStorage` 無法真正強制這些限制（見 NFR-06），正式版需由伺服器端驗證。
 8. **個資最少蒐集**：Email 只存在 `CLAIM.email` 與 `ITEM_SECRET.finder_email`，不進公開資料表，也不寫入通知內容。
+9. **配對只看公開欄位**：智慧配對只讀 `ITEM` 的公開欄位與 `LOST_REPORT`，不讀 `ITEM_SECRET`，避免配對分數變成猜驗證特徵的工具。

@@ -7,7 +7,8 @@ export const NOTIFY_TYPE = Object.freeze({
   NEED_INFO: "NEED_INFO",
   APPROVED: "APPROVED",
   REJECTED: "REJECTED",
-  COMPLETED: "COMPLETED"
+  COMPLETED: "COMPLETED",
+  MATCH: "MATCH"
 });
 
 const TEMPLATES = {
@@ -30,6 +31,10 @@ const TEMPLATES = {
   COMPLETED: (name) => ({
     title: "物品已完成領取",
     body: `「${name}」已於現場核對後完成領取，本申請結案。`
+  }),
+  MATCH: (name, note) => ({
+    title: "找到可能是你遺失的物品",
+    body: `系統找到可能符合的拾獲物品「${name}」。${note}。這只是依公開資訊的推薦，不代表就是你的物品；請到物品頁確認，並自行描述特徵提出認領，仍需管理員審核與現場核對。`
   })
 };
 

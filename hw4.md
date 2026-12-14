@@ -122,6 +122,51 @@ classDiagram
         +markRead(id, userId) Boolean «notifications.js»
     }
 
+    class LostReport {
+        +String id
+        +String ownerId
+        +String name
+        +String category
+        +String color
+        +String campus 含不確定
+        +String lostDate
+        +String location
+        +String description
+        +String status open或closed
+        +String createdAt
+        +validateLostForm(data) Result «lost.js»
+        +createLostReport(data, user) Result «lost.js»
+        +closeLostReport(id, user) Result «lost.js»
+    }
+
+    class MatchResult {
+        <<value object>>
+        +Item item
+        +String status 公開狀態
+        +Number score 0到100
+        +Reason[] reasons 符合項目與加分
+        +String[] notes 未符合項目
+        +scoreMatch(report, item) MatchResult «matching.js»
+        +recommendFor(report) MatchResult[] «matching.js»
+        +syncMatchesForUser(userId) Number «matching.js»
+    }
+
+    class Stats {
+        <<value object>>
+        +byStatus
+        +byCampus[]
+        +byCategory[]
+        +claims 成功率與平均天數
+        +pending[] 待處理案件
+        +lost 登記與配對數
+        +computeStats(actor, now) Stats «stats.js»
+    }
+
+    Student "1" -- "0..*" LostReport : 登記
+    LostReport "1" -- "0..*" MatchResult : 推薦（只用公開欄位）
+    MatchResult "0..*" -- "1" Item : 對象
+    LostReport "1" -- "0..*" Notification : 配對通知（MATCH）
+    Admin ..> Stats : 查看
     Category "1" -- "0..*" Item : 分類
     Student "1" -- "0..*" Item : 刊登（finderId）
     Item "1" *-- "1" ItemSecret : 非公開驗證資訊
@@ -286,6 +331,76 @@ sequenceDiagram
     end
 ```
 
+### UC-10／UC-11 登記遺失物品與智慧配對
+
+```mermaid
+sequenceDiagram
+    actor L as 失主
+    participant P as lost.html / my.html
+    participant UI as ui.js（每頁載入）
+    participant LO as lost.js
+    participant M as matching.js
+    participant I as items.js（只讀公開欄位）
+    participant N as notifications.js
+    participant S as storage.js
+
+    L->>P: 填寫遺失登記並送出
+    P->>LO: validateLostForm(data)
+    alt 驗證失敗（必填、字數、日期、個資）
+        LO-->>P: errors
+        P-->>L: 欄位下方顯示錯誤
+    else 驗證成功
+        P->>LO: createLostReport(data, user)
+        LO->>S: save("lf_lost")
+        P->>M: syncMatchesForUser(userId)
+        M->>I: listPublicItems()、derivePublicStatus()
+        Note over M,I: 不讀 lf_secrets，驗證特徵不會影響分數
+        loop 每件公開物品
+            M->>M: scoreMatch(report, item)<br/>類別30＋校區20＋日期20＋顏色15＋關鍵字15
+        end
+        M->>M: 保留分數 ≥ 50 的前 5 名
+        loop 尚未通知過的新配對
+            M->>N: createNotification(MATCH，含符合度與原因)
+            M->>S: save("lf_matches")
+        end
+        P-->>L: 導向「我的遺失登記」，顯示推薦與原因
+    end
+
+    Note over L,UI: 之後有人刊登新的拾獲物品
+    L->>UI: 開啟任一頁面
+    UI->>M: syncMatchesForUser(userId)
+    M->>N: 只對新出現的配對建立通知
+    L->>P: 通知中心點「查看物品」→ 物品詳情 → 提出認領（UC-03）
+```
+
+### UC-12 查看管理員儀表板
+
+```mermaid
+sequenceDiagram
+    actor A as 管理員
+    participant P as admin.html
+    participant AU as auth.js
+    participant ST as stats.js
+    participant I as items.js
+    participant C as claims.js
+    participant LO as lost.js
+
+    A->>P: 開啟審核後台（預設儀表板）
+    P->>AU: requireRole("admin")
+    alt 非管理員
+        AU-->>P: FORBIDDEN
+        P-->>A: 顯示「權限不足」，不讀取任何統計
+    else 管理員
+        P->>ST: computeStats(admin)
+        ST->>I: listItemsForAdmin(admin)
+        ST->>C: listAllClaims(admin)
+        ST->>LO: listAllLostReports(admin)
+        ST-->>P: KPI、各校區、分類排行、待處理案件
+        P-->>A: 顯示儀表板
+        A->>P: 點「前往處理」
+        P-->>A: 切換到認領審核並選取該筆申請
+    end
+```
 ## 三、活動圖
 
 > Mermaid 沒有原生活動圖語法，以下用 flowchart 表示：圓角為開始／結束，方框為活動，菱形為判斷，子框為泳道。
@@ -391,6 +506,40 @@ flowchart TD
     M3 -- 否 --> S5
 ```
 
+### UC-10／UC-11 登記遺失物品與智慧配對
+
+```mermaid
+flowchart TD
+    subgraph 失主
+        A0([開始]) --> A1[填寫遺失登記]
+        A9[查看推薦與配對原因]
+        A10{是自己的物品?}
+        A11[提出認領申請 UC-03]
+        A12([結束])
+    end
+    subgraph 系統
+        B1{已登入且驗證通過?}
+        B1x[顯示錯誤，不儲存]
+        B2[儲存遺失登記]
+        B3[取得公開物品<br/>排除已下架、已領回、自己拾獲]
+        B4[計算符合度<br/>類別、校區、日期、顏色、關鍵字]
+        B5{符合度 ≥ 50?}
+        B6[保留前 5 名並記錄原因]
+        B7{已通知過?}
+        B8[新增配對通知到通知中心]
+    end
+    A1 --> B1
+    B1 -- 否 --> B1x --> A1
+    B1 -- 是 --> B2 --> B3 --> B4 --> B5
+    B5 -- 否 --> A9
+    B5 -- 是 --> B6 --> B7
+    B7 -- 是 --> A9
+    B7 -- 否 --> B8 --> A9
+    A9 --> A10
+    A10 -- 是 --> A11 --> A12
+    A10 -- 否 --> A12
+```
+
 ## 四、需求、使用案例、圖表與程式對照
 
 | 功能需求 | 使用案例 | 循序圖／活動圖 | 主要程式 | 自動測試 |
@@ -404,4 +553,8 @@ flowchart TD
 | FR-07 認領申請 | UC-03 | UC-03 | `claim.html`、`createClaim` | `claims.test.js` 資格與驗證 |
 | FR-08 管理員審核 | UC-04、UC-09 | UC-03 | `admin.html`、`transition`、`getItemSecret` | `claims.test.js` 權限與轉換 |
 | FR-09 認領狀態 | UC-04、UC-06、UC-08 | UC-03、狀態圖 | `CLAIM_STATUS`、`ACTIONS`、`supplement` | `claims.test.js` 狀態機 |
-| FR-10 通知 | UC-07 | UC-03 | `my.html`、`notifications.js` | `notifications.test.js` |
+| FR-10 通知（含配對通知） | UC-07、UC-11 | UC-03、UC-10／11 | `my.html`、`notifications.js` | `notifications.test.js`、`matching.test.js` |
+| FR-11 遺失登記 | UC-10 | UC-10／11 | `lost.html`、`lost.js` | `lost.test.js` |
+| FR-12 智慧配對 | UC-11 | UC-10／11 | `matching.js`、`my.html#lost` | `matching.test.js`（權重、日期方向、公開欄位限制、通知不重複） |
+| FR-13 篩選與排序 | UC-01 | UC-01 | `items.html`、`searchPublicItems` | `items.test.js`（顏色、日期、狀態、排序） |
+| FR-14 儀表板 | UC-12 | UC-12 | `admin.html`、`stats.js` | `stats.test.js` |

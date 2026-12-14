@@ -146,3 +146,58 @@ test("拾獲者 Email：選填、格式檢查，存在非公開資料，只有�
 test("公開欄位仍然不能填 Email", () => {
   assert.ok(validateItemForm(validItem({ publicDesc: "請寫信給 me@example.com" })).errors.publicDesc);
 });
+/* ---------- 進階篩選與排序 ---------- */
+const ids = (list) => list.map((i) => i.id);
+
+test("顏色篩選：黑色 6 件；與類別、校區可組合", () => {
+  assert.equal(searchPublicItems({ color: "黑色" }).length, 6);
+  assert.deepEqual(ids(searchPublicItems({ color: "黑色", campus: "建工校區", category: "3c" })), ["i8"]);
+  assert.equal(searchPublicItems({ color: "不存在的顏色" }).length, 0);
+});
+
+test("拾獲日期區間：含起訖當天；只填起或只填迄；格式錯誤會被忽略", async () => {
+  const { daysAgo } = await import("../js/data.js");
+  assert.deepEqual(ids(searchPublicItems({ dateFrom: daysAgo(3), dateTo: daysAgo(1) })), ["i1", "i2", "i3"]);
+  assert.deepEqual(ids(searchPublicItems({ dateFrom: daysAgo(2) })), ["i1", "i2"]);
+  assert.equal(searchPublicItems({ dateTo: daysAgo(23) }).length, 1, "只有 23 天前的黑色眼鏡盒");
+  assert.equal(searchPublicItems({ dateTo: daysAgo(22) }).length, 2, "迄日當天（22 天前）也包含在內");
+  assert.equal(searchPublicItems({ dateFrom: daysAgo(1), dateTo: daysAgo(1) }).length, 1, "起訖同一天");
+  assert.equal(searchPublicItems({ dateFrom: daysAgo(1), dateTo: daysAgo(5) }).length, 0, "起日晚於迄日沒有結果");
+  assert.equal(searchPublicItems({ dateFrom: "2026/01/01", dateTo: "abc" }).length, 22, "格式錯誤的日期條件被忽略");
+});
+
+test("認領狀態篩選：待認領 20、認領處理中 1、已領回 1；無效狀態被忽略", () => {
+  assert.equal(searchPublicItems({ status: "待認領" }).length, 20);
+  assert.deepEqual(ids(searchPublicItems({ status: "認領處理中" })), ["i5"]);
+  assert.deepEqual(ids(searchPublicItems({ status: "已領回" })), ["i7"]);
+  assert.equal(searchPublicItems({ status: "亂填" }).length, 22);
+});
+
+test("認領狀態會隨審核流程改變篩選結果", async () => {
+  const { createClaim, transition } = await import("../js/claims.js");
+  const { validClaim } = await import("./helpers.js");
+  const c = createClaim("i1", validClaim, studentB);
+  assert.equal(searchPublicItems({ status: "認領處理中" }).some((i) => i.id === "i1"), true);
+  transition(c.claim.id, "reject", admin, { note: "不符" });
+  assert.equal(searchPublicItems({ status: "待認領" }).some((i) => i.id === "i1"), true, "被拒絕後回到待認領");
+});
+
+test("排序：最新、最早、名稱；同條件下結果數量一致", () => {
+  const newest = searchPublicItems({ sort: "newest" });
+  const oldest = searchPublicItems({ sort: "oldest" });
+  const byName = searchPublicItems({ sort: "name" });
+  assert.equal(newest[0].id, "i1");
+  assert.equal(oldest[0].id, "i22");
+  assert.deepEqual(ids(oldest), [...ids(newest)].reverse());
+  assert.equal(byName.length, 22);
+  const names = byName.map((i) => i.name);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "zh-Hant")));
+  assert.deepEqual(ids(searchPublicItems({ sort: "不存在" })), ids(newest), "無效排序改用最新");
+});
+
+test("篩選與排序不會洩漏或比對驗證特徵", () => {
+  for (const kw of ["便條紙", "AirX", "紅色細線"]) {
+    assert.equal(searchPublicItems({ keyword: kw, color: "黑色", sort: "name", status: "待認領" }).length, 0);
+  }
+  assert.ok(searchPublicItems({ sort: "name" }).every((i) => !("secret" in i) && !("finderId" in i)));
+});

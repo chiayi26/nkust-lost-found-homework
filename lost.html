@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>登記遺失物品｜高科大智慧失物招領平台（課堂展示原型）</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/lost.js"></script>
+</head>
+<body>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首頁</a> / 登記遺失物品</div>
+        <h1>🔎 登記遺失物品</h1>
+        <p>東西不見了？先登記，之後有人撿到類似的物品，系統會用站內通知告訴你。</p>
+      </div>
+    </section>
+
+    <section class="container section-tight">
+      <div class="alert alert-secret" style="margin-bottom:20px">
+        <span class="alert-icon">🔒</span>
+        <div>
+          <p><strong>這份登記只有你和管理員看得到。</strong></p>
+          <p>系統只拿它和拾獲物品的<strong>公開資訊</strong>比對（類別、校區、日期、顏色、關鍵字），不會比對任何非公開的驗證特徵。請勿填寫證件號碼、電話或 Email。</p>
+        </div>
+      </div>
+
+      <form id="lost-form" novalidate>
+        <div class="form-section public">
+          <div class="form-section-head">
+            <h2>遺失物品資料</h2>
+            <span class="vis-tag private">僅本人與管理員可見</span>
+          </div>
+          <div class="form-grid">
+            <div class="field" data-field="name">
+              <label for="name">物品名稱<span class="req">*</span></label>
+              <input id="name" type="text" maxlength="20" placeholder="例如：黑色錢包、藍牙耳機" required>
+              <p class="field-error" id="err-name" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="category">
+              <label for="category">物品類別<span class="req">*</span></label>
+              <select id="category" required><option value="">請選擇</option></select>
+              <p class="field-error" id="err-category" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="color">
+              <label for="color">大致顏色<span class="req">*</span></label>
+              <select id="color" required><option value="">請選擇</option></select>
+              <p class="field-error" id="err-color" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="lostDate">
+              <label for="lostDate">遺失日期<span class="req">*</span></label>
+              <input id="lostDate" type="date" required>
+              <p class="hint">不確定確切日期，請填你最後一次看到它的那天。</p>
+              <p class="field-error" id="err-lostDate" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="campus">
+              <label for="campus">遺失校區<span class="req">*</span></label>
+              <select id="campus" required><option value="">請選擇</option></select>
+              <p class="field-error" id="err-campus" aria-live="polite"></p>
+            </div>
+            <div class="field" data-field="location">
+              <label for="location">大致遺失地點<span class="req">*</span></label>
+              <input id="location" type="text" maxlength="30" placeholder="例如：圖書館附近、學生餐廳" required>
+              <p class="field-error" id="err-location" aria-live="polite"></p>
+            </div>
+            <div class="field full" data-field="description">
+              <label for="description">物品描述<span class="req">*</span></label>
+              <textarea id="description" rows="3" placeholder="例如：黑色對折短夾，有一點磨損。描述越具體，配對越準確。" required></textarea>
+              <p class="counter" id="desc-counter">0 / 100</p>
+              <p class="field-error" id="err-description" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">登記遺失物品</button>
+          <a class="btn btn-outline btn-lg" href="my.html#lost">取消</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

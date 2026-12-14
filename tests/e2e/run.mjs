@@ -102,12 +102,146 @@ async function launch(exe) {
 
 const PAGES = [
   ["首頁", "index.html", null], ["失物列表", "items.html", null], ["物品詳情", "item.html?id=i1", null], ["登入", "login.html", null],
-  ["刊登", "post.html", "student_b"], ["認領", "claim.html?item=i1", "student_b"], ["我的專區", "my.html", "student_b"], ["審核後台", "admin.html", "admin"]
+  ["刊登", "post.html", "student_b"], ["認領", "claim.html?item=i1", "student_b"], ["我的專區", "my.html", "student_b"], ["登記遺失", "lost.html", "student_b"], ["我的遺失登記", "my.html#lost", "student_b"], ["儀表板", "admin.html", "admin"], ["審核後台", "admin.html#claims", "admin"]
 ];
 const CREDS = { student_a: "demo1234", student_b: "demo1234", visitor: "demo1234", admin: "admin1234" };
 const itemCount = (b) => b.ev("return document.querySelectorAll('#result-grid .item-card').length");
 
 /* ====================== 測試套件 ====================== */
+/* ====================== 新功能：遺失登記、智慧配對、進階篩選、儀表板、手機版 ====================== */
+async function features(b) {
+  const ymd = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const SECRETS = ["便條紙", "紅色細線", "咖啡集點卡", "星星貼紙", "AirX", "7Q"];
+  const noOverflow = (label) => b.ev("return document.documentElement.scrollWidth - window.innerWidth").then((o) => check("手機版", label, o <= 1, `多出 ${o}px`));
+  await b.go("index.html");
+  await b.ev("localStorage.clear(); sessionStorage.clear(); (await import('/js/storage.js')).resetDemoData();");
+
+  /* --- 智慧配對與通知中心 --- */
+  await b.login("student_b", CREDS.student_b);
+  await b.go("my.html#notices");
+  const notices = await b.text();
+  check("智慧配對", "進站後通知中心出現配對通知，且指出黑色短夾", notices.includes("找到可能是你遺失的物品") && notices.includes("黑色短夾"));
+  check("智慧配對", "通知顯示符合度百分比與配對原因（類別、校區）", /符合度 \d+%/.test(notices) && notices.includes("類別相同") && notices.includes("校區相同"));
+  check("智慧配對", "通知提醒「只是推薦，不代表就是你的物品」", notices.includes("不代表就是你的物品"));
+  check("智慧配對", "配對通知有「查看物品」連結", await b.ev("return !!document.querySelector('.notice a[href=\"item.html?id=i1\"]')"));
+  check("智慧配對", "通知不含驗證特徵", !SECRETS.some((w) => notices.includes(w)));
+  await b.go("my.html#lost");
+  const lostTab = await b.text();
+  check("智慧配對", "我的遺失登記顯示登記資料與「推薦的拾獲物品」", lostTab.includes("黑色錢包") && lostTab.includes("推薦的拾獲物品") && lostTab.includes("黑色短夾"));
+  check("智慧配對", "推薦卡片有百分比、至少 4 項配對原因與加分", await b.ev(`const c=document.querySelector('.match-card'); return !!c && /\\d+/.test(c.querySelector('.match-score').textContent) && c.querySelectorAll('.reason-list li').length >= 4 && c.querySelector('.pts').textContent.startsWith('+')`));
+  check("智慧配對", "配對畫面不含驗證特徵", !SECRETS.some((w) => lostTab.includes(w)));
+  await b.ev("document.querySelector('.match-card').click();");
+  await sleep(500);
+  check("智慧配對", "點推薦卡片進入物品詳情", (await b.ev("return location.href")).includes("item.html?id=i1"));
+
+  /* --- 遺失登記表單 --- */
+  await b.go("lost.html");
+  await b.ev("document.getElementById('lost-form').requestSubmit();");
+  await sleep(250);
+  check("遺失登記", "空白表單不能送出，顯示 6 項以上錯誤", (await b.ev("return [...document.querySelectorAll('#lost-form .field-error')].filter(e=>e.textContent.trim()).length")) >= 6);
+  await b.ev(`const $=(i)=>document.getElementById(i); $('name').value='白色耳機'; $('category').value='3c'; $('color').value='白色'; $('campus').value='燕巢校區'; $('location').value='資訊大樓'; $('description').value='學號 1112345678 的耳機盒'; $('lost-form').requestSubmit();`);
+  await sleep(250);
+  check("遺失登記", "描述含證件／學號等 6 位以上數字被擋下", (await b.ev("return document.getElementById('err-description').textContent")).includes("個人資料"));
+  await b.ev(`const $=(i)=>document.getElementById(i); $('lostDate').value='${ymd(3)}'; $('description').value='白色耳機盒，只剩左耳'; $('lost-form').requestSubmit();`);
+  await sleep(700);
+  check("遺失登記", "送出後回到「我的遺失登記」", (await b.ev("return location.href")).includes("my.html#lost"));
+  await b.go("my.html#lost");
+  const afterLost = await b.text();
+  check("遺失登記", "新登記出現在列表，並推薦「藍牙耳機盒」", afterLost.includes("白色耳機") && afterLost.includes("藍牙耳機盒"));
+  check("智慧配對", "推薦原因包含關鍵字與日期說明", afterLost.includes("關鍵字相符") && afterLost.includes("拾獲日期在你遺失後"));
+  await b.go("my.html#notices");
+  check("智慧配對", "新登記的配對也進入通知中心", (await b.text()).includes("藍牙耳機盒"));
+
+  /* --- 隱私：遺失登記只有本人看得到 --- */
+  await b.go("items.html?q=" + encodeURIComponent("只剩左耳"));
+  check("遺失登記", "公開搜尋找不到遺失登記的描述", (await itemCount(b)) === 0);
+  await b.login("student_a", CREDS.student_a);
+  await b.go("my.html#lost");
+  check("遺失登記", "其他使用者看不到別人的遺失登記", !(await b.text()).includes("黑色錢包") && (await b.text()).includes("你還沒有登記遺失物品"));
+  await b.go("my.html#notices");
+  check("遺失登記", "其他使用者沒有收到別人的配對通知", !(await b.text()).includes("找到可能是你遺失的物品"));
+
+  /* --- 結案 --- */
+  await b.login("student_b", CREDS.student_b);
+  await b.go("my.html#lost");
+  await b.ev("window.confirm=()=>true; document.querySelector('[data-close-lost]').click();");
+  await sleep(250);
+  check("遺失登記", "結案後顯示「已結案」且不再推薦", (await b.text()).includes("已結案"));
+
+  /* --- 進階篩選與排序 --- */
+  await b.logout();
+  const countOf = async (q) => { await b.go("items.html?" + q); return itemCount(b); };
+  check("篩選排序", "顏色篩選：黑色 6 件", (await countOf("color=" + encodeURIComponent("黑色"))) === 6);
+  check("篩選排序", "認領狀態篩選：認領處理中 1 件", (await countOf("status=" + encodeURIComponent("認領處理中"))) === 1);
+  check("篩選排序", "認領狀態篩選：已領回 1 件", (await countOf("status=" + encodeURIComponent("已領回"))) === 1);
+  check("篩選排序", "拾獲日期區間：近 5 天共 5 件", (await countOf(`from=${ymd(5)}&to=${ymd(1)}`)) === 5);
+  check("篩選排序", "拾獲日期區間：只有起日（近 2 天）2 件", (await countOf(`from=${ymd(2)}`)) === 2);
+  check("篩選排序", "條件可以組合：黑色且待認領且建工校區 3 件", (await countOf("color=" + encodeURIComponent("黑色") + "&status=" + encodeURIComponent("待認領") + "&campus=" + encodeURIComponent("建工校區"))) === 3);
+  await b.go("items.html?sort=oldest");
+  check("篩選排序", "排序：最早拾獲排第一的是黑色眼鏡盒", (await b.ev("return document.querySelector('#result-grid .item-card h3').textContent")) === "黑色眼鏡盒");
+  await b.go("items.html?sort=newest");
+  check("篩選排序", "排序：最新拾獲排第一的是黑色短夾", (await b.ev("return document.querySelector('#result-grid .item-card h3').textContent")) === "黑色短夾");
+  await b.go("items.html");
+  await b.ev("const s=document.getElementById('f-sort'); s.value='name'; s.dispatchEvent(new Event('change',{bubbles:true}));");
+  await sleep(200);
+  const names = await b.ev("return [...document.querySelectorAll('#result-grid .item-card h3')].map(h=>h.textContent)");
+  check("篩選排序", "排序：名稱排序與網址同步", names.length === 22 && (await b.ev("return location.search")).includes("sort=name"), (await b.ev("return location.search")));
+  await b.go("items.html?from=" + ymd(1) + "&to=" + ymd(5));
+  check("篩選排序", "日期起迄顛倒時顯示提醒並忽略日期條件", (await b.ev("return document.getElementById('err-range').textContent")).includes("不能晚於") && (await itemCount(b)) === 22);
+  await b.go("items.html?color=" + encodeURIComponent("黑色") + "&status=" + encodeURIComponent("待認領"));
+  check("篩選排序", "進階條件使用中時「更多篩選」自動展開並顯示數量", (await b.ev("return document.getElementById('more-filters').open && document.getElementById('more-count').textContent === '2'")));
+  await b.go("items.html?color=" + encodeURIComponent("黑色"));
+  await b.ev("document.getElementById('f-clear').click();");
+  await sleep(200);
+  check("篩選排序", "按「清除」回到全部物品", (await itemCount(b)) === 22 && !(await b.ev("return location.search")));
+  const listText = await b.text();
+  check("篩選排序", "篩選與排序後的列表不含驗證特徵", !SECRETS.some((w) => listText.includes(w)));
+
+  /* --- 管理員儀表板 --- */
+  await b.login("admin", CREDS.admin);
+  await b.go("admin.html");
+  const dash = await b.text();
+  check("儀表板", "預設顯示儀表板：KPI、各校區、分類排行、待處理案件", ["認領成功率", "各校區拾獲物品", "物品分類排行", "待處理案件", "平均處理天數"].every((t) => dash.includes(t)));
+  check("儀表板", "各校區統計 5 列、分類排行 7 列", (await b.ev("return document.querySelectorAll('.bar-row').length")) === 5 && (await b.ev("return document.querySelectorAll('.rank-row').length")) === 7);
+  check("儀表板", "種子資料：認領成功率 100%、已領回 1、上架中 22", dash.includes("100%") && /22\s*拾獲物品/.test(dash.replace(/\n/g, " ")) );
+  check("儀表板", "分類排行第一名是「其他」（5 件）", (await b.ev("return document.querySelector('.rank-row .rank-name').textContent")).includes("其他"));
+  check("儀表板", "待處理案件列出微積分課本，並有「前往處理」", (await b.ev("return !!document.querySelector('.pending-row [data-open-claim]') && document.querySelector('.pending-list').textContent.includes('微積分課本')")));
+  await b.ev("document.querySelector('[data-open-claim]').click();");
+  await sleep(300);
+  check("儀表板", "「前往處理」切換到認領審核並選取該申請", (await b.ev("return location.hash")) === "#claims" && (await b.text()).includes("申請人描述") && (await b.text()).includes("微積分課本"));
+  await b.go("admin.html#items");
+  check("儀表板", "儀表板、認領審核、物品管理三個分頁都能切換", await b.ev("return [...document.querySelectorAll('.tab')].map(t=>t.dataset.tab).join(',') === 'dashboard,claims,items'"));
+  await b.login("student_b", CREDS.student_b);
+  await b.go("admin.html");
+  check("儀表板", "一般學生開啟儀表板 → 權限不足，且看不到任何統計", (await b.text()).includes("權限不足") && !(await b.text()).includes("認領成功率"));
+
+  /* --- 手機版 --- */
+  await b.viewport(375, 812, true);
+  await b.login("student_b", CREDS.student_b);
+  for (const page of ["lost.html", "my.html#lost", "my.html#notices", "items.html?color=" + encodeURIComponent("黑色"), "index.html"]) {
+    await b.go(page);
+    await noOverflow(`375px 寬：${page} 沒有水平捲軸`);
+  }
+  await b.go("lost.html");
+  check("手機版", "遺失登記表單的送出按鈕固定在畫面底部（sticky）", (await b.ev("return getComputedStyle(document.querySelector('.form-actions')).position")) === "sticky");
+  check("手機版", "表單欄位字級至少 16px（避免 iPhone 自動放大）", (await b.ev("return parseFloat(getComputedStyle(document.getElementById('name')).fontSize)")) >= 16);
+  check("手機版", "按鈕觸控高度至少 44px", (await b.ev("return document.querySelector('.form-actions .btn').getBoundingClientRect().height")) >= 44);
+  await b.go("items.html");
+  check("手機版", "列表頁「更多篩選」預設收合", (await b.ev("return document.getElementById('more-filters').open")) === false);
+  await b.go("my.html#lost");
+  await b.ev("localStorage.lf_lost && 0");
+  await b.login("admin", CREDS.admin);
+  await b.go("admin.html");
+  await noOverflow("375px 寬：管理員儀表板沒有水平捲軸");
+  check("手機版", "儀表板 KPI 在手機版為 2 欄", (await b.ev("return getComputedStyle(document.querySelector('.kpi-grid')).gridTemplateColumns.split(' ').length")) === 2);
+  await b.viewport(768, 1024, false);
+  await b.go("admin.html");
+  await noOverflow("768px 寬：管理員儀表板沒有水平捲軸");
+  await b.viewport(1280, 900, false);
+  await b.go("index.html");
+  await b.ev("(await import('/js/storage.js')).resetDemoData();");
+}
+
 async function smoke(b) {
   await b.go("index.html");
   await b.ev("localStorage.clear(); sessionStorage.clear();");
@@ -166,7 +300,7 @@ async function system(b) {
   check("系統測試", "認領後公開狀態為「認領處理中」", (await b.text()).includes("認領處理中"));
   // 管理員審核
   await b.login("admin", CREDS.admin);
-  await b.go("admin.html");
+  await b.go("admin.html#claims");
   await b.ev(`[...document.querySelectorAll('.claim-row')].find(r=>r.textContent.includes(${JSON.stringify(itemName)})).click();`);
   await sleep(200);
   const review = await b.text();
@@ -185,7 +319,7 @@ async function system(b) {
   check("系統測試", "補充後回到待審核", (await b.text()).includes("管理員審核中"));
   // 核准 → 現場領取
   await b.login("admin", CREDS.admin);
-  await b.go("admin.html");
+  await b.go("admin.html#claims");
   await b.ev(`window.confirm=()=>true; [...document.querySelectorAll('.claim-row')].find(r=>r.textContent.includes(${JSON.stringify(itemName)})).click();`);
   await sleep(150);
   await b.ev("window.confirm=()=>true; document.querySelector('[data-action=\"approve\"]').click();");
@@ -197,7 +331,7 @@ async function system(b) {
   check("系統測試", "審核通過後「確認完成領取」預設停用（需現場核對）", await b.ev("return document.getElementById('btn-complete').disabled === true"));
   await b.go(`item.html?id=${id}`);
   check("系統測試", "審核通過時公開狀態仍是「認領處理中」，不是已領回", (await b.text()).includes("認領處理中"));
-  await b.go("admin.html");
+  await b.go("admin.html#claims");
   await b.ev(`window.confirm=()=>true; document.querySelector('[data-filter="APPROVED"]').click();`);
   await sleep(150);
   await b.ev(`[...document.querySelectorAll('.claim-row')].find(r=>r.textContent.includes(${JSON.stringify(itemName)})).click();`);
@@ -237,7 +371,7 @@ async function responsive(b) {
 async function usability(b) {
   // 易用性：所有表單控制項都有標籤
   const bad = [];
-  for (const [url, user] of [["login.html", null], ["post.html", "student_a"], ["claim.html?item=i1", "student_b"], ["items.html", null]]) {
+  for (const [url, user] of [["login.html", null], ["post.html", "student_a"], ["claim.html?item=i1", "student_b"], ["lost.html", "student_b"], ["items.html", null]]) {
     if (user) await b.login(user, CREDS[user]); else await b.logout();
     await b.go(url);
     const missing = await b.ev(`return [...document.querySelectorAll('input:not([type=hidden]), select, textarea')].filter(el => {
@@ -377,8 +511,9 @@ async function security(b) {
     const items = JSON.parse(localStorage.lf_items); items[0].name = P; items[0].publicDesc = P; items[0].location = P; items[0].color = P; localStorage.lf_items = JSON.stringify(items);
     const claims = JSON.parse(localStorage.lf_claims); claims[0].applicantName = P; claims[0].description = P; claims[0].email = P; claims[0].contact = P; claims[0].adminNote = P; claims[0].extraInfo = P; localStorage.lf_claims = JSON.stringify(claims);
     const sec = JSON.parse(localStorage.lf_secrets); sec.i1 = {marks: P, contents: P, other: P, finderEmail: P}; localStorage.lf_secrets = JSON.stringify(sec);
-    const notes = JSON.parse(localStorage.lf_notifications); notes.forEach(n => { n.title = P; n.body = P; }); localStorage.lf_notifications = JSON.stringify(notes);`);
-  const xssPages = [["items.html", null], ["index.html", null], ["item.html?id=i1", null], ["my.html#notices", "student_b"], ["my.html#claims", "student_b"], ["admin.html", "admin"], ["admin.html#items", "admin"]];
+    const notes = JSON.parse(localStorage.lf_notifications); notes.forEach(n => { n.title = P; n.body = P; }); localStorage.lf_notifications = JSON.stringify(notes);
+    const lost = JSON.parse(localStorage.lf_lost); lost[0].name = P; lost[0].description = P; lost[0].location = P; localStorage.lf_lost = JSON.stringify(lost);`);
+  const xssPages = [["items.html", null], ["index.html", null], ["item.html?id=i1", null], ["my.html#notices", "student_b"], ["my.html#claims", "student_b"], ["my.html#lost", "student_b"], ["admin.html", "admin"], ["admin.html#claims", "admin"], ["admin.html#items", "admin"]];
   const xssFail = [];
   for (const [page, user] of xssPages) {
     if (user) await b.login(user, CREDS[user]); else await b.logout();
@@ -388,7 +523,7 @@ async function security(b) {
     const r = await b.ev("return { ran: window.__xss === 1, tags: document.querySelectorAll('main img[onerror], main script').length, shown: document.body.innerText.includes('<img src=x') }");
     if (r.ran || r.tags) xssFail.push(page);
   }
-  check("資安測試", `XSS：惡意字串寫入物品、申請、通知、驗證特徵後，在 ${xssPages.length} 個頁面都被跳脫，沒有執行`, xssFail.length === 0, xssFail.join(", "));
+  check("資安測試", `XSS：惡意字串寫入物品、申請、通知、驗證特徵後，在 ${xssPages.length} 個頁面（含遺失登記、儀表板）都被跳脫，沒有執行`, xssFail.length === 0, xssFail.join(", "));
   await b.ev("(await import('/js/storage.js')).resetDemoData();");
 
   // 3) 存取控制（介面層）
@@ -453,6 +588,7 @@ for (const br of BROWSERS) {
     metrics[br.name] = { userAgent: await b.ev("return navigator.userAgent") };
     metrics[br.name].pageLoadMs = await smoke(b);
     await system(b);
+    await features(b);
     await responsive(b);
     await usability(b);
     metrics[br.name].performance = await performance(b);

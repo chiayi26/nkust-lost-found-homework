@@ -161,5 +161,15 @@ export function buildSeed() {
       title: "物品已完成領取", body: "「保溫瓶」已於現場核對後完成領取，本申請結案。", read: true, createdAt: c2c }
   ];
 
-  return { items, claims, notifications };
+  // 示範遺失登記：學生 B 遺失黑色錢包，會配對到「黑色短夾」（i1）
+  const lost = [
+    {
+      id: "l_seed1", ownerId: "u_student_b",
+      name: "黑色錢包", category: "wallet", color: "黑色", campus: "建工校區", lostDate: daysAgo(2),
+      location: "圖書館附近", description: "黑色對折短夾，前天在圖書館附近不見",
+      status: "open", createdAt: isoDaysAgo(2, 9), closedAt: null
+    }
+  ];
+
+  return { items, claims, notifications, lost };
 }

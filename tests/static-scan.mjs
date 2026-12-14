@@ -24,7 +24,12 @@ const SAFE = [
   /^(?:n|count|total|len|counts?\[[^\]]+\]|results\.length|items\.length|list\.length|all\.length|ids\.length|hrefs\.size)$/,
   /^[A-Z_]+(?:\[[^\]]+\])?$/,                       // 常數（例如 CLAIM_LIMITS.name 以外的大寫常數）
   /^CLAIM_LIMITS\.\w+$/, /^ITEM_LIMITS\.\w+$/,
-  /^(?:claimStatusBadge|publicStatusBadge|itemVisual|renderItemCard|emptyState|statusMessage|timeline|itemSummary|claimDetail|kv)\(/, // 回傳已跳脫的 HTML 的輔助函式
+  /^(?:claimStatusBadge|publicStatusBadge|itemVisual|renderItemCard|emptyState|statusMessage|timeline|itemSummary|claimDetail|kv|kpi|matchList|matchCard|reportCard|pendingRow|campusRow|categoryRow)\(/, // 回傳已跳脫的 HTML 的輔助函式
+  /^[\w.]+\.length(?: [-+] [\w.]+\.length)?$/,        // 陣列長度（數字）
+  /^Number\(/,                                         // 轉成數字（用在樣式的百分比）
+  /^[A-Z][A-Z_]+(?:\.\w+)?$/,                          // 常數（例如 LOST_LIMITS.maxOpen）
+  /^[\w.]+\.map\(\w*(?:Card|Row)\)\.join\(""\)$/,      // 以輔助函式逐筆產生（內部已跳脫）
+  /^[\w.]+\.map\(\(\w+\) => \w*(?:Card|Row)\(\w+(?:, \w+)?\)\)\.join\(""\)$/,
   /^(?:cat|c|u|l|t|f)\.(?:id|icon|key|href|label|extra)$/, // 來自固定清單（類別、示範帳號、導覽列）的欄位
   /^(?:rows|chips|actionBox|secretBlock|detail)$/, // 先前已組好的 HTML 變數（另行人工複查）
   /^(?:open|n\.read|it\.hidden|state\.filter|active|selected)\b/, // 布林或固定值
@@ -41,6 +46,9 @@ const SAFE = [
 const FILE_SAFE = [
   { file: /pages[\\/]items\.js$/, expr: /^(?:c|c\.name|c\.n|(?:cat|campus)Select\.value === c\.id)$/ }, // 類別／校區固定清單、布林比較、件數
   { file: /pages[\\/]items\.js$/, expr: /^parts\.length \? parts\.join\("・"\) \+ "：" : ""$/ },          // parts 每一項組成時都已 escapeHtml
+  { file: /pages[\\/]items\.js$/, expr: /^(?:k|v|s)$/ },                                            // 排序與狀態的固定選項
+  { file: /pages[\\/]lost\.js$/, expr: /^(?:c|c\.name)$/ },                                          // 類別、顏色、校區固定清單
+  { file: /pages[\\/]admin\.js$/, expr: /^(?:s\.(?:hiddenItems|overdue|claims\.decided|claims\.avgDaysToComplete|lost\.matchesNotified)|fmtPct\(s\.returnRate\))$/ }, // 儀表板的統計數字（數字），傳入 kpi() 後還會再跳脫
   { file: /pages[\\/]my\.js$/, expr: /^unread$/ },                                                   // 未讀數（數字）
   { file: /pages[\\/]post\.js$/, expr: /^(?:c|c\.name)$/ },                                           // 類別、顏色、校區固定清單
   { file: /ui\.js$/, expr: /^userBox$/ },                                                             // 內部已 escapeHtml(user.name)、encodeURIComponent(網址)
